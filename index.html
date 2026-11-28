@@ -2674,126 +2674,159 @@
       });
     })();
   </script>
-  <!-- أنيميشن Morph متوسط وسلس على الشرائح وباقي عناصر الموقع -->
+<!-- تحسين الأداء والريسبونزيف مع الحفاظ على Morph والإضاءة الرايقة -->
   <style>
-    @keyframes morphSlideTransition {
+    /* إضاءة رايقة خفيفة على الخلفية بدون إجهاد للمتصفح */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 110vw);
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 198, 92, 0.1), transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body > *:not(style):not(script) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* حركة Morph متوسطة وسلسة بدون blur تقيل */
+    @keyframes smoothMorphIn {
       0% {
-        opacity: 0.45;
-        transform: translate3d(0, 18px, 0) scale(0.965);
-        filter: blur(2px);
-      }
-      55% {
-        opacity: 0.92;
-        transform: translate3d(0, -3px, 0) scale(1.008);
-        filter: blur(0px);
+        opacity: 0.55;
+        transform: translate3d(0, 12px, 0) scale(0.982);
       }
       100% {
         opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
-        filter: blur(0px);
       }
     }
 
-    @keyframes morphElementPress {
+    @keyframes smoothMorphTap {
       0% {
         transform: scale(1);
       }
-      40% {
-        transform: scale(0.962) translateY(1px);
-      }
-      75% {
-        transform: scale(1.022) translateY(-2px);
+      45% {
+        transform: scale(0.972);
       }
       100% {
-        transform: scale(1) translateY(0);
+        transform: scale(1);
       }
     }
 
-    @keyframes morphFloatSlow {
-      0%, 100% {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-      50% {
-        transform: translate3d(0, -6px, 0) scale(1.02);
-      }
-    }
-
-    /* انتقال Morph متوسط للشرائح والأقسام النشطة */
     .morph-slide-active,
     .slide.active,
     .slide.is-active,
     .slide-item.active,
     [class*="slide"].active {
-      animation: morphSlideTransition 0.55s cubic-bezier(0.22, 1, 0.36, 1) both !important;
-      will-change: transform, opacity, filter;
+      animation: smoothMorphIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* حركة Morph عند الضغط على أي عنصر أو شريحة */
     .morph-press-anim {
-      animation: morphElementPress 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
-      border-color: rgba(255, 213, 126, 0.78) !important;
-      box-shadow: 0 0 22px rgba(255, 213, 126, 0.28) !important;
+      animation: smoothMorphTap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* حركة انسيابية متوسطة لصورة الشعلة */
-    .hero-card .torch-icon {
-      animation: morphFloatSlow 3.6s ease-in-out infinite !important;
-      will-change: transform;
-    }
-
-    /* انسيابية Morph عند المرور على الكروت والشرائح والعناصر */
-    section,
-    article,
-    .slide,
-    .slide-item,
-    [class*="slide"],
+    /* إضاءة وتفاعل ناعم للكروت والشرائح والأزرار */
     .hero-card,
     .info-card,
     .card,
+    .quiz-card,
+    .content-card,
     .team-box,
-    [class*="-card"],
-    button,
-    a,
-    [role="button"],
-    .btn,
-    .nav-btn,
-    .tab-btn,
-    h1,
-    h2,
-    h3,
-    img {
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.32s ease,
-                  color 0.28s ease,
-                  filter 0.32s ease !important;
+    .credits-card,
+    [class*="-card"] {
+      border-color: rgba(255, 213, 126, 0.34);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), 0 0 14px rgba(255, 204, 102, 0.12);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .hero-card:hover,
     .info-card:hover,
     .card:hover,
+    .quiz-card:hover,
+    .content-card:hover,
     .team-box:hover,
     [class*="-card"]:hover {
-      transform: translate3d(0, -6px, 0) scale(1.01) !important;
-      border-color: rgba(255, 213, 126, 0.75) !important;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42), 0 0 20px rgba(240, 201, 117, 0.2) !important;
+      transform: translate3d(0, -4px, 0);
+      border-color: rgba(255, 218, 135, 0.72);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38), 0 0 20px rgba(255, 204, 102, 0.22);
+    }
+
+    button,
+    a,
+    .btn,
+    .nav-btn,
+    .tab-btn {
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
     }
 
     button:hover,
     a:hover,
-    [role="button"]:hover,
     .btn:hover,
     .nav-btn:hover,
     .tab-btn:hover {
-      transform: translate3d(0, -2px, 0) scale(1.025) !important;
-      filter: brightness(1.08) !important;
+      transform: translate3d(0, -1.5px, 0);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), 0 0 12px rgba(255, 204, 102, 0.18);
     }
 
-    h1:hover,
-    h2:hover,
-    h3:hover {
-      color: #ffd882 !important;
-      transform: translate3d(0, -2px, 0) !important;
+    /* تظبيط الصور والريسبونزيف بعد إضافة الشعارات والصور */
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 768px) {
+      .credits-section {
+        margin: 1.4rem auto 1.2rem !important;
+        padding: 0 0.65rem !important;
+      }
+
+      .credits-card {
+        padding: 1.15rem 0.9rem !important;
+        border-radius: 16px !important;
+      }
+
+      .emblems-row {
+        gap: 0.65rem !important;
+      }
+
+      .emblem-box {
+        width: 64px !important;
+        height: 64px !important;
+        padding: 4px !important;
+        border-radius: 12px !important;
+      }
+
+      .project-brand-title {
+        font-size: 1.22rem !important;
+        padding: 0.3rem 0.85rem !important;
+      }
+
+      .credits-title {
+        font-size: 1.2rem !important;
+      }
+
+      .credits-grid {
+        gap: 0.85rem !important;
+      }
+
+      .team-box {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        padding: 0.95rem !important;
+      }
+
+      .hero-card,
+      .info-card,
+      .card,
+      [class*="-card"] {
+        border-radius: 14px !important;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2808,206 +2841,28 @@
 
   <script>
     (function () {
-      const morphTargetsSelector = [
-        '.slide',
-        '.slide-item',
-        '.carousel-item',
-        '[class*="slide"]',
-        '.hero-card',
-        '.info-card',
-        '.card',
-        '.team-box',
-        '[class*="-card"]',
-        'button',
-        'a',
-        '[role="button"]',
-        '.btn',
-        '.nav-btn',
-        '.tab-btn',
-        'h1',
-        'h2',
-        'h3',
-        'p',
-        'li',
-        'img'
-      ].join(', ');
+      let tapTimer = null;
 
-      // تطبيق أنيميشن Morph عند الضغط
-      document.addEventListener('click', function (e) {
-        const el = e.target.closest(morphTargetsSelector);
-        if (!el) return;
+      document.addEventListener(
+        'click',
+        function (e) {
+          const el = e.target.closest(
+            '.slide, .slide-item, [class*="slide"], .hero-card, .info-card, .card, .team-box, button, .btn, .nav-btn, .tab-btn'
+          );
+          if (!el) return;
 
-        el.classList.remove('morph-press-anim');
-        void el.offsetWidth;
-        el.classList.add('morph-press-anim');
-
-        setTimeout(function () {
           el.classList.remove('morph-press-anim');
-        }, 420);
-      });
+          requestAnimationFrame(function () {
+            el.classList.add('morph-press-anim');
+          });
 
-      // تطبيق انتقال Morph للشريحة أو القسم عند تفعيله
-      const playMorphSlide = function (el) {
-        if (!el || !el.matches) return;
-        if (el.matches('.slide, .slide-item, .carousel-item, [class*="slide"], section')) {
-          el.classList.remove('morph-slide-active');
-          void el.offsetWidth;
-          el.classList.add('morph-slide-active');
-        }
-      };
-
-      const observer = new MutationObserver(function (mutations) {
-        mutations.forEach(function (mutation) {
-          if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-            const el = mutation.target;
-            if (
-              el.classList &&
-              (el.classList.contains('active') ||
-                el.classList.contains('is-active') ||
-                el.classList.contains('show') ||
-                el.classList.contains('visible'))
-            ) {
-              playMorphSlide(el);
-            }
-          }
-        });
-      });
-
-      observer.observe(document.body, {
-        attributes: true,
-        subtree: true,
-        attributeFilter: ['class']
-      });
-    })();
-  </script>
-  <!-- إضاءة رايقة ومتوازنة على شرائح وكروت وعناصر الموقع -->
-  <style>
-    @keyframes ambientGoldGlow {
-      0%, 100% {
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35),
-                    0 0 14px rgba(255, 204, 102, 0.14),
-                    inset 0 1px 0 rgba(255, 232, 178, 0.14);
-      }
-      50% {
-        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42),
-                    0 0 24px rgba(255, 204, 102, 0.26),
-                    inset 0 1px 0 rgba(255, 232, 178, 0.24);
-      }
-    }
-
-    @keyframes spotlightPulse {
-      0%, 100% {
-        opacity: 0.72;
-        transform: translateX(-50%) scale(1);
-      }
-      50% {
-        opacity: 1;
-        transform: translateX(-50%) scale(1.06);
-      }
-    }
-
-    /* إضاءة علوية خفيفة ورايقة في خلفية الصفحة */
-    body::before {
-      content: "";
-      position: fixed;
-      top: -140px;
-      left: 50%;
-      width: 780px;
-      height: 340px;
-      background: radial-gradient(circle, rgba(255, 198, 92, 0.11), rgba(212, 168, 79, 0.04) 45%, transparent 72%);
-      pointer-events: none;
-      z-index: 0;
-      animation: spotlightPulse 6s ease-in-out infinite;
-    }
-
-    /* ضمان بقاء محتوى الصفحة فوق طبقة الإضاءة الخلفية */
-    body > *:not(style):not(script) {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* إضاءة رايقة للكروت والشرائح وصناديق الفرق */
-    .hero-card,
-    .info-card,
-    .card,
-    .quiz-card,
-    .content-card,
-    .team-box,
-    .credits-card,
-    [class*="-card"] {
-      border-color: rgba(255, 213, 126, 0.34) !important;
-      animation: ambientGoldGlow 4.5s ease-in-out infinite !important;
-    }
-
-    .hero-card:hover,
-    .info-card:hover,
-    .card:hover,
-    .quiz-card:hover,
-    .content-card:hover,
-    .team-box:hover,
-    .credits-card:hover,
-    [class*="-card"]:hover {
-      border-color: rgba(255, 220, 140, 0.78) !important;
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45),
-                  0 0 28px rgba(255, 204, 102, 0.32),
-                  inset 0 1px 0 rgba(255, 240, 200, 0.28) !important;
-    }
-
-    /* إضاءة هادئة للعناوين والشارات الذهبية */
-    .project-brand-title,
-    .credits-badge,
-    h1,
-    h2 {
-      text-shadow: 0 0 14px rgba(255, 213, 126, 0.22);
-    }
-
-    /* إضاءة لطيفة عند تمرير الماوس على الأزرار والتبويبات */
-    button:hover,
-    .btn:hover,
-    [role="button"]:hover,
-    .nav-btn:hover,
-    .tab-btn:hover {
-      border-color: rgba(255, 218, 135, 0.72) !important;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35),
-                  0 0 18px rgba(255, 204, 102, 0.28) !important;
-    }
-
-    /* ومضة إضاءة رايقة عند الضغط على أي عنصر أو شريحة */
-    .chill-light-flash {
-      box-shadow: 0 0 26px rgba(255, 213, 126, 0.48),
-                  0 0 10px rgba(255, 236, 185, 0.35) !important;
-      border-color: rgba(255, 226, 155, 0.9) !important;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      body::before,
-      .hero-card,
-      .info-card,
-      .card,
-      .team-box,
-      .credits-card,
-      [class*="-card"] {
-        animation: none !important;
-      }
-    }
-  </style>
-
-  <script>
-    (function () {
-      document.addEventListener('click', function (e) {
-        const item = e.target.closest(
-          '.slide, .slide-item, [class*="slide"], .hero-card, .info-card, .card, .team-box, .credits-card, [class*="-card"], button, .btn, .nav-btn, .tab-btn, h1, h2, h3'
-        );
-        if (!item) return;
-
-        item.classList.remove('chill-light-flash');
-        void item.offsetWidth;
-        item.classList.add('chill-light-flash');
-
-        setTimeout(function () {
-          item.classList.remove('chill-light-flash');
-        }, 380);
-      });
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(function () {
+            el.classList.remove('morph-press-anim');
+          }, 260);
+        },
+        { passive: true }
+      );
     })();
   </script>
 </body>

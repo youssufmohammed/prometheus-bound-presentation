@@ -2029,7 +2029,7 @@
 
     render();
   </script>
-  <!-- قسم الفرق والإشراف في نهاية الموقع -->
+ <!-- قسم الفرق والإشراف في نهاية الموقع -->
   <section id="credits-footer" class="credits-section" dir="rtl">
     <div class="credits-card">
       <div class="credits-header">
@@ -2050,20 +2050,11 @@
 
       <div class="credits-grid">
         <div class="team-box">
-          <h3>تيم التكنولوجيا والتواصل</h3>
+          <h3>تيم النص والترجمة</h3>
           <ul>
-            <li>يوسف محمد عبد المعطي أحمد</li>
-            <li>مينا رزق غانم</li>
-            <li>ندى رضا ناجي</li>
-          </ul>
-        </div>
-
-        <div class="team-box">
-          <h3>تيم الإبداع (جودة النص)</h3>
-          <ul>
-            <li>روان عصام محمد سالم</li>
-            <li>ملك أشرف فاروق</li>
-            <li>يمنى عصام</li>
+            <li>نوران أيمن محمد</li>
+            <li>بسملة أحمد موسى</li>
+            <li>يوسف عباس يوسف</li>
           </ul>
         </div>
 
@@ -2079,18 +2070,27 @@
         <div class="team-box">
           <h3>تيم التنسيق والتفسير</h3>
           <ul>
-            <li>ندا عماد علي</li>
+            <li>ندى عماد علي</li>
             <li>دينا محمد صبحي</li>
             <li>يارا محمد سمير</li>
           </ul>
         </div>
 
         <div class="team-box">
-          <h3>تيم النص والترجمة</h3>
+          <h3>تيم الإبداع (جودة النص)</h3>
           <ul>
-            <li>يوسف عباس يوسف أحمد</li>
-            <li>بسملة أحمد موسى</li>
-            <li>نوران أيمن محمد عبد القادر</li>
+            <li>روان عصام محمد</li>
+            <li>ملك أشرف فاروق</li>
+            <li>يمنى عصام</li>
+          </ul>
+        </div>
+
+        <div class="team-box">
+          <h3>تيم التكنولوجيا والتواصل</h3>
+          <ul>
+            <li>يوسف محمد عبد المعطي أحمد</li>
+            <li>ندى رضا ناجي</li>
+            <li>مينا رزق غانم</li>
           </ul>
         </div>
       </div>
@@ -2099,25 +2099,25 @@
 
   <style>
     .credits-section {
-      max-width: 1160px;
-      margin: 2.5rem auto 2rem;
+      max-width: 1180px;
+      margin: 2.75rem auto 2.25rem;
       padding: 0 1rem;
     }
 
     .credits-card {
-      background: linear-gradient(160deg, rgba(212, 168, 79, 0.12), rgba(15, 20, 30, 0.94));
-      border: 1px solid rgba(212, 168, 79, 0.35);
-      border-radius: 18px;
-      padding: 1.75rem;
+      background: linear-gradient(155deg, rgba(212, 168, 79, 0.14), rgba(14, 19, 29, 0.96));
+      border: 1px solid rgba(240, 201, 117, 0.35);
+      border-radius: 22px;
+      padding: 2rem 1.75rem;
       color: #f3f5f8;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
     }
 
     .credits-header {
       text-align: center;
-      margin-bottom: 1.75rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.85rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid rgba(240, 201, 117, 0.18);
     }
 
     .emblems-row {
@@ -2125,22 +2125,27 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 0.9rem;
+      gap: 1.1rem;
+      margin-bottom: 1rem;
     }
 
     .emblem-box {
-      width: 78px;
-      height: 78px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       background: #ffffff;
-      padding: 5px;
-      border: 2px solid rgba(240, 201, 117, 0.65);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      padding: 6px;
+      border: 2.5px solid rgba(240, 201, 117, 0.75);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .emblem-box:hover {
+      transform: scale(1.05);
     }
 
     .emblem-box img {
@@ -2152,22 +2157,23 @@
 
     .project-brand-title {
       display: inline-block;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 800;
-      color: #ffd57e;
-      background: rgba(255, 193, 102, 0.1);
-      border: 1px solid rgba(255, 193, 102, 0.35);
-      padding: 0.4rem 1.25rem;
-      border-radius: 12px;
+      color: #ffd882;
+      background: linear-gradient(135deg, rgba(255, 193, 102, 0.16), rgba(212, 168, 79, 0.06));
+      border: 1px solid rgba(255, 213, 126, 0.4);
+      padding: 0.42rem 1.35rem;
+      border-radius: 14px;
       letter-spacing: 0.4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
     .credits-badge {
       display: inline-block;
-      background: rgba(255, 152, 0, 0.16);
+      background: rgba(255, 152, 0, 0.15);
       border: 1px solid rgba(255, 152, 0, 0.45);
-      color: #ffc166;
-      padding: 0.35rem 0.95rem;
+      color: #ffc56b;
+      padding: 0.35rem 1rem;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 700;
@@ -2175,50 +2181,54 @@
     }
 
     .credits-title {
-      margin: 0.25rem 0 0.5rem;
-      font-size: 1.5rem;
+      margin: 0.2rem 0 0.5rem;
+      font-size: 1.55rem;
+      font-weight: 800;
       color: #ffffff;
     }
 
     .credits-supervisor {
       margin: 0;
-      font-size: 1.05rem;
-      color: #dce3ec;
+      font-size: 1.06rem;
+      color: #dfe6ef;
     }
 
     .credits-supervisor strong {
-      color: #ffb74d;
+      color: #ffbe55;
+      font-weight: 800;
     }
 
     .credits-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 1.15rem;
+      gap: 1.2rem;
     }
 
     .team-box {
-      flex: 1 1 300px;
-      max-width: 350px;
-      background: rgba(11, 14, 20, 0.72);
-      border: 1px solid rgba(240, 201, 117, 0.22);
-      border-radius: 14px;
-      padding: 1.15rem 1.25rem;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      flex: 1 1 305px;
+      max-width: 355px;
+      background: linear-gradient(180deg, rgba(20, 26, 38, 0.88), rgba(11, 15, 22, 0.92));
+      border: 1px solid rgba(240, 201, 117, 0.24);
+      border-top: 3px solid rgba(240, 201, 117, 0.65);
+      border-radius: 16px;
+      padding: 1.2rem 1.3rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .team-box:hover {
-      transform: translateY(-3px);
-      border-color: rgba(240, 201, 117, 0.55);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transform: translateY(-4px);
+      border-color: rgba(240, 201, 117, 0.6);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.38);
     }
 
     .team-box h3 {
-      margin: 0 0 0.75rem;
-      font-size: 1.05rem;
-      color: #f0c975;
-      border-bottom: 1px dashed rgba(240, 201, 117, 0.3);
-      padding-bottom: 0.5rem;
+      margin: 0 0 0.8rem;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #f3cf7e;
+      border-bottom: 1px dashed rgba(240, 201, 117, 0.28);
+      padding-bottom: 0.55rem;
       text-align: center;
     }
 
@@ -2230,10 +2240,10 @@
     }
 
     .team-box li {
-      padding: 0.35rem 0;
-      font-size: 0.95rem;
-      color: #e6ebf2;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 0.42rem 0.25rem;
+      font-size: 0.96rem;
+      color: #e9eef5;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .team-box li:last-child {
@@ -2247,33 +2257,33 @@
       }
 
       .credits-card {
-        padding: 1.15rem;
-        border-radius: 14px;
+        padding: 1.25rem 1rem;
+        border-radius: 16px;
       }
 
       .emblem-box {
-        width: 64px;
-        height: 64px;
+        width: 66px;
+        height: 66px;
       }
 
       .project-brand-title {
-        font-size: 1.3rem;
-        padding: 0.3rem 1rem;
+        font-size: 1.35rem;
+        padding: 0.35rem 1.05rem;
       }
 
       .credits-title {
-        font-size: 1.22rem;
+        font-size: 1.25rem;
       }
 
       .credits-badge {
         font-size: 0.78rem;
-        padding: 0.3rem 0.75rem;
+        padding: 0.3rem 0.8rem;
       }
 
       .team-box {
         flex: 1 1 100%;
         max-width: 100%;
-        padding: 1rem;
+        padding: 1.05rem;
       }
     }
   </style>

@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بروميثيوس في الأغلال — إسخيلوس | دراسة أدبية ولغوية وتراجيدية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0b0e14;
+      --bg-elevated: #121722;
+      --bg-card: #171d2b;
+      --bg-card-hover: #1e2638;
+      --gold: #d4a84f;
+      --gold-bright: #f0c975;
+      --gold-dim: rgba(212, 168, 79, 0.16);
+      --gold-border: rgba(212, 168, 79, 0.35);
+      --ember: #c84b31;
+      --ember-dim: rgba(200, 75, 49, 0.16);
+      --aegean: #3b82f6;
+      --aegean-dim: rgba(59, 130, 246, 0.14);
+      --text-primary: #f3f1ec;
+      --text-secondary: #b8b4a9;
+      --text-muted: #7d7a72;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      line-height: 1.75;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 168, 79, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(200, 75, 49, 0.07), transparent 38%),
+        linear-gradient(180deg, #0b0e14 0%, #0e121b 100%);
+    }
+
+    .greek-text {
+      font-family: 'Noto Serif', 'Amiri', serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .greek-block {
+      font-family: 'Noto Serif', serif;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.9;
+      font-size: 1.08rem;
+      color: #f7ebd2;
+      background: rgba(11, 14, 20, 0.72);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+      user-select: text;
+    }
+
+    .latin-title {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.06em;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Top Header & Controls */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(11, 14, 20, 0.86);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--ember));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #0b0e14;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 16px rgba(212, 168, 79, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--gold);
+    }
+
+    .mode-switch {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mode-btn.active {
+      background: var(--gold);
+      color: #0b0e14;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.45rem 0.85rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold-border);
+      background: var(--bg-card-hover);
+      color: var(--gold-bright);
+    }
+
+    /* Chapter Jump Strip */
+    .chapter-nav {
+      max-width: 1320px;
+      margin: 0.85rem auto 0;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      scrollbar-width: thin;
+    }
+
+    .chapter-pill {
+      flex: 0 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .chapter-pill:hover,
+    .chapter-pill.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1320px;
+      margin: 1.5rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    /* Slide Stage */
+    .slide-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 2.25rem;
+      min-height: 540px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 0.32s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .slide-counter {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--ember), var(--gold), var(--gold-bright));
+      transition: width 0.35s ease;
+    }
+
+    .slide-title {
+      font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .slide-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .slide-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      gap: 1rem;
+    }
+
+    .nav-btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1.4rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--gold);
+      color: #0b0e14;
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Hero & Grids */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--ember-dim);
+      color: #ff9d87;
+      border: 1px solid rgba(200, 75, 49, 0.35);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(135deg, #ffffff 10%, var(--gold-bright) 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-greek {
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(212, 168, 79, 0.14), rgba(18, 23, 34, 0.92));
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .torch-icon {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 201, 117, 0.28), rgba(200, 75, 49, 0.12));
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+    }
+
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .info-card {
+      background: rgba(11, 14, 20, 0.58);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .info-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-2px);
+    }
+
+    .info-card h3 {
+      color: var(--gold-bright);
+      font-size: 1.08rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-card p,
+    .info-card li {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .info-card ul {
+      padding-right: 1.2rem;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+
+    .stat-box {
+      background: rgba(11, 14, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .stat-lbl {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Interactive Tabs inside Slides */
+    .subtabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .subtab-btn {
+      background: rgba(11, 14, 20, 0.7);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-md);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .subtab-btn.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .translation-box {
+      background: rgba(212, 168, 79, 0.07);
+      border: 1px solid rgba(212, 168, 79, 0.22);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      color: var(--text-primary);
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      line-height: 1.95;
+    }
+
+    /* Plot Timeline */
+    .plot-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .plot-step {
+      background: rgba(11, 14, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .plot-step.active,
+    .plot-step:hover {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .step-num {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #0b0e14;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+
+    .step-tag {
+      font-size: 0.8rem;
+      color: var(--gold-bright);
+      margin-top: 0.2rem;
+    }
+
+    /* Video Player, Synchronized Character Subtitles & Guide */
+    .video-layout {
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .video-shell {
+      background: #07090d;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .video-shell video {
+      width: 100%;
+      max-height: 410px;
+      display: block;
+      background: #000;
+    }
+
+    .live-caption-box {
+      background: linear-gradient(180deg, rgba(18, 23, 34, 0.96), rgba(11, 14, 20, 0.98));
+      border-top: 1px solid var(--gold-border);
+      padding: 0.95rem 1.15rem;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .speaker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .speaker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .caption-time {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .caption-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.16rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    .caption-el {
+      font-family: 'Noto Serif', serif;
+      direction: ltr;
+      text-align: left;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .video-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: rgba(18, 23, 34, 0.95);
+      border-top: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .dialogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 545px;
+      overflow-y: auto;
+      padding-left: 0.25rem;
+    }
+
+    .dialogue-item {
+      background: rgba(11, 14, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dialogue-item:hover,
+    .dialogue-item.active {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .dialogue-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .dialogue-char {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--gold-bright);
+    }
+
+    .scene-time {
+      display: inline-block;
+      background: var(--aegean-dim);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 0.1rem 0.48rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* Filter & Table for Grammar Analysis */
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      background: rgba(11, 14, 20, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.9rem;
+      color: var(--text-primary);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: rgba(11, 14, 20, 0.65);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.8rem 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(212, 168, 79, 0.14);
+      color: var(--gold-bright);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .verse-badge {
+      background: var(--aegean-dim);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    /* Full Reading Mode */
+    .reading-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .reading-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--gold-border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .reading-section-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .note-box {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border-right: 3px solid var(--gold);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 2rem 1rem 3rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .video-layout {
+        grid-template-columns: 1fr;
+      }
+      .slide-stage,
+      .reading-section {
+        padding: 1.35rem;
+      }
+    }
+
+    @media print {
+      .topbar, .slide-controls, .mode-switch, .topbar-actions, .chapter-nav, .video-toolbar {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .reading-section, .info-card, .greek-block, .translation-box {
+        background: #fff !important;
+        color: #111 !important;
+        border-color: #ccc !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-emblem">ΠΔ</div>
+        <div>
+          <div class="brand-title">بروميثيوس في الأغلال — إسخيلوس</div>
+          <div class="brand-sub"><span class="greek-text">Προμηθεὺς Δεσμώτης</span> · دراسة أدبية ولغوية وتراجيدية</div>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="وضع العرض">
+        <button id="btnSlideMode" class="mode-btn active" type="button">وضع الشرائح</button>
+        <button id="btnReadingMode" class="mode-btn" type="button">وضع القراءة الكاملة</button>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnPrint" class="icon-btn" type="button" title="طباعة أو حفظ PDF">طباعة / PDF</button>
+      </div>
+    </div>
+
+    <nav id="chapterNav" class="chapter-nav" aria-label="التنقل السريع بين المحاور"></nav>
+  </header>
+
+  <main id="appContainer" class="main-container"></main>
+
+  <footer>
+    بروميثيوس في الأغلال (<span class="greek-text">Προμηθεὺς Δεσμώτης</span>) — إسخيلوس · المراجع المعتمدة: Smyth (1920)، Liddell &amp; Scott (1996)، Aeschylus / Loeb (1922)
+  </footer>
+
+  <script>
+    const chapters = [
+      { id: 'intro', label: 'المقدمة والمحتويات' },
+      { id: 'author', label: 'أولاً: المؤلف وإنجازاته' },
+      { id: 'era', label: 'ثانياً: العصر والبيئة' },
+      { id: 'backgrounds', label: 'ثالثاً: الخلفيات الثلاث' },
+      { id: 'characters', label: 'رابعاً: الشخصيات' },
+      { id: 'plot', label: 'خامساً: المواقف الخمسة' },
+      { id: 'texts', label: 'سادساً: النص والترجمة' },
+      { id: 'analysis', label: 'سابعاً: التحليل اللغوي' },
+      { id: 'summary', label: 'ثامناً: القواعد والمراجع' },
+      { id: 'video', label: 'العرض المرئي والترجمة' }
+    ];
+
+    const contentsList = [
+      { num: 'أولاً', title: 'التعريف بالمؤلف ومكانته الأدبية وإنجازاته', chapterIdx: 1 },
+      { num: 'ثانياً', title: 'التعريف بالعصر والبيئة التاريخية والثقافية', chapterIdx: 2 },
+      { num: 'ثالثاً', title: 'الخلفيات الثلاث للمسرحية (الأسطورية، الدينية، السياسية)', chapterIdx: 3 },
+      { num: 'رابعاً', title: 'الشخصيات الرئيسية وعلاقتها بالأحداث', chapterIdx: 4 },
+      { num: 'خامساً', title: 'المواقف والأحداث الدرامية الخمسة', chapterIdx: 5 },
+      { num: 'سادساً', title: 'النص اليوناني الأصلي وترجمته العربية (الأبيات 1–100)', chapterIdx: 6 },
+      { num: 'سابعاً', title: 'التحليل الصرفي والنحوي والبلاغي (الأبيات 1–80)', chapterIdx: 7 },
+      { num: 'ثامناً', title: 'خلاصة القواعد والمراجع المعتمدة', chapterIdx: 8 },
+      { num: 'مرئي', title: 'العرض المرئي المترجم مع الشخصيات (02:00)', chapterIdx: 9 }
+    ];
+
+    const videoCues = [
+      {
+        id: 'cue1',
+        start: 0,
+        end: 10,
+        timeLabel: '00:00 – 00:10',
+        character: 'كراتوس (Kratos)',
+        ar: 'يا هيفايستوس، قيّده؛ فقد أُعطيت النار للبشر، وليروا غضب العدالة وبطشها.',
+        el: 'Ήφαιστε, δέσε τον. Η φωτιά δόθηκε στους ανθρώπους.'
+      },
+      {
+        id: 'cue2',
+        start: 11,
+        end: 20,
+        timeLabel: '00:11 – 00:20',
+        character: 'هيفايستوس (Hephaestus)',
+        ar: 'هذا ليس عدلاً، لكنني سأطيع أمر زيوس رغم ثقلها.',
+        el: 'Δεν είναι δίκαιο, αλλά θα υπακούσω.'
+      },
+      {
+        id: 'cue3',
+        start: 20,
+        end: 24,
+        timeLabel: '00:20 – 00:24',
+        character: 'بروميثيوس (Prometheus)',
+        ar: 'سرقتُ النار من أجل البشر.',
+        el: 'Έκλεψα τη φωτιά για τους ανθρώπους.'
+      },
+      {
+        id: 'cue4',
+        start: 25,
+        end: 33,
+        timeLabel: '00:25 – 00:33',
+        character: 'بروميثيوس (Prometheus)',
+        ar: 'يا سماء ويا أرض، كونا شاهدين على ألمي.',
+        el: 'Ουρανέ και γη, γίνετε μάρτυρες του πόνου μου.'
+      },
+      {
+        id: 'cue5',
+        start: 34,
+        end: 41,
+        timeLabel: '00:34 – 00:41',
+        character: 'جوقة الأوقيانيد (Oceanids)',
+        ar: 'يا بروميثيوس، نرثي لمصيرك القاسي ونبكي عذابك.',
+        el: 'Προμηθέα, θρηνούμε τη σκληρή μοίρα σου.'
+      },
+      {
+        id: 'cue6',
+        start: 41,
+        end: 48,
+        timeLabel: '00:41 – 00:48',
+        character: 'بروميثيوس (Prometheus)',
+        ar: 'منحتُ البشر النار والمعرفة؛ ولن أقبل الذل.',
+        el: 'Έδωσα στους ανθρώπους τη φωτιά και τη γνώση.'
+      },
+      {
+        id: 'cue7',
+        start: 48,
+        end: 55,
+        timeLabel: '00:48 – 00:55',
+        character: 'أوكيانوس (Oceanus)',
+        ar: 'سأتحدث إلى زيوس من أجلك يا بروميثيوس لأحاول التوسط لك.',
+        el: 'Θα μιλήσω στον Δία για σένα, Προμηθέα.'
+      },
+      {
+        id: 'cue8',
+        start: 55,
+        end: 59,
+        timeLabel: '00:55 – 00:59',
+        character: 'بروميثيوس (Prometheus)',
+        ar: 'لا تخاطر من أجلي؛ لا أريد أن يعرضك غضب زيوس للخطر.',
+        el: 'Μην κινδυνεύεις για μένα, Ωκεανέ.'
+      },
+      {
+        id: 'cue9',
+        start: 60,
+        end: 70,
+        timeLabel: '01:00 – 01:10',
+        character: 'آيو (Io)',
+        ar: 'إلى أين يقودني هذا التيه؟ متى سينتهي هذا العذاب؟ ساعدني لأعرف.',
+        el: 'Πού πηγαίνω; Πότε θα τελειώσει αυτό το μαρτύριο;'
+      },
+      {
+        id: 'cue10',
+        start: 70,
+        end: 80,
+        timeLabel: '01:10 – 01:20',
+        character: 'بروميثيوس (Prometheus)',
+        ar: 'رحلتك ستكون طويلة؛ ستعبرين أراضٍ بعيدة، ومن نسلك سيأتي من يحررني.',
+        el: 'Το ταξίδι σου θα είναι μακρύ κι ένας απόγονός σου θα με ελευθερώσει.'
+      },
+      {
+        id: 'cue11',
+        start: 80,
+        end: 90,
+        timeLabel: '01:20 – 01:30',
+        character: 'آيو والأوقيانيدات (Io & Oceanids)',
+        ar: 'أحد أحفادك سيحررك يا بروميثيوس؛ لم أعد أحتمل هذا العذاب.',
+        el: 'Ένας απόγονος θα σε ελευθερώσει· δεν αντέχω άλλο.'
+      },
+      {
+        id: 'cue12',
+        start: 91,
+        end: 100,
+        timeLabel: '01:31 – 01:40',
+        character: 'هيرميس (Hermes)',
+        ar: 'أخبرني بالسر والنبوءة التي تهدد عرش زيوس وسلطته!',
+        el: 'Πες μου την προφητεία που απειλεί την εξουσία του Δία.'
+      },
+      {
+        id: 'cue13',
+        start: 100,
+        end: 110,
+        timeLabel: '01:40 – 01:50',
+        character: 'بروميثيوس (Prometheus)',
+        ar: 'لن أتكلم ولن أستسلم؛ ستبتلعك الصخرة وتهتز الأرض.',
+        el: 'Δεν θα αποκαλύψω· η γη κλονίζεται.'
+      },
+      {
+        id: 'cue14',
+        start: 110,
+        end: 120,
+        timeLabel: '01:50 – 02:00',
+        character: 'بروميثيوس (Prometheus)',
+        ar: 'لا أخاف! لن تدركك؛ أتحمل العذاب بكبرياء من أجل الإنسانية.',
+        el: 'Δεν φοβάμαι· υποφέρω για την ανθρωπότητα.'
+      }
+    ];
+
+    const backgroundsData = [
+      {
+        id: 'myth',
+        title: '1. الخلفية الأسطورية',
+        badge: 'الصراع بين الجبابرة والأولمبيين',
+        points: [
+          {
+            heading: 'أصل الصراع',
+            text: 'ينتمي بروميثيوس إلى جيل «الجبابرة» (Titans)، لكنه ساعد «زيوس» (كبير آلهة الأولمب) في الإطاحة بأبنائه الجبابرة والاستيلاء على العرش، ظناً منه أن حكم زيوس سيكون عادلاً.'
+          },
+          {
+            heading: 'الخطيئة الأسطورية',
+            text: 'انقلب زيوس على البشر وأراد إبادتهم، فتمرد عليه بروميثيوس وسرق «النار المقررة للآلهة» وأعطاها للبشر، وعلّمهم الفنون والطب والزراعة والكتابة (رموز المعرفة والحضارة).'
+          },
+          {
+            heading: 'العقاب الأسطوري',
+            text: 'تبدأ المسرحية وتنتهي وبروميثيوس مكبل بالأغلال على صخرة في جبال القوقاز النائية، حيث يأمر زيوس بإذلاله وتعذيبه عقاباً على تعاطفه مع الجنس البشري.'
+          }
+        ]
+      },
+      {
+        id: 'religious',
+        title: '2. الخلفية الدينية واللاهوتية',
+        badge: 'نقد الإدارة الإلهية ومفهوم القدر',
+        points: [
+          {
+            heading: 'صورة «زيوس» الاستبدادية',
+            text: 'لا يظهر زيوس بشخصه في المسرحية، لكن ظله يلقي بظلال من الرعب؛ يظهره إسخيلوس حاكماً طاغية، قاسي القلب، جاحداً للجميل، لا يعبأ بالعدالة بل بالقوة المحضة، مما يمثل تحولاً في الفكر الديني اليوناني الذي كان يقدس زيوس رمزاً للعدل.'
+          },
+          {
+            heading: 'مفهوم «القدر» (Fate / Ananke)',
+            text: 'تؤكد المسرحية أن الآلهة نفسها — بما فيها زيوس — خاضعة لقوة أعلى وأقدم هي «القدر». ويعلم بروميثيوس (ومعنى اسمه «المتبصر» أو «بعيد النظر») بنبوءة سرية حول سقوط زيوس مستقبلاً، مما يمنحه قوة معنوية تتحدى جبروت زيوس.'
+          },
+          {
+            heading: 'الإرادة الحرة والامتثال',
+            text: 'يعكس النص جدلية دينية حول حدود طاعة الآلهة مقابل التمسك بالمبادئ الأخلاقية ومساعدة المظلومين.'
+          }
+        ]
+      },
+      {
+        id: 'political',
+        title: '3. الخلفية الاجتماعية والسياسية',
+        badge: 'أثينا الديمقراطية وعقدة الطاغية',
+        points: [
+          {
+            heading: 'عقدة «الطاغية» (The Tyrant)',
+            text: 'كُتبت المسرحية في القرن الخامس ق.م، العصر الذهبي لأثينا الذي شهد التحول نحو الديمقراطية والتوجس من الحكم الفردي المطلق؛ فصفات زيوس (الخوف من المؤامرات، إقصاء الأصدقاء القدامى، عدم الاستماع للنصح، الاعتماد على البطش عبر «هيرميس») هي صفات المستبدين.'
+          },
+          {
+            heading: 'تمجيد الوعي والحضارة',
+            text: 'تعبر المسرحية عن فخر الإنسان اليوناني بقدرته على التطور والانتقال من العصر الهمجي إلى العصر المتحضر بفضل «النار» التي ترمز للعقل والعلم والتكنولوجيا.'
+          },
+          {
+            heading: 'صوت المقهورين',
+            text: 'يمثل بروميثيوس صوت الثائر المدني أو المصلح الاجتماعي الذي يضحي بسلامته الشخصية لرفع المعاناة عن الطبقات الضعيفة في مواجهة النخبة الحاكمة المستبدة.'
+          }
+        ]
+      }
+    ];
+
+    const charactersData = [
+      {
+        name: 'بروميثيوس — البطل التراجيدي',
+        role: 'إله من التيتان (العمالقة) · معناه «المتبصر» أو «بعيد النظر»',
+        desc: 'عوقب لأنه سرق النار (رمز المعرفة والوعي والحضارة) من الآلهة ومنحها للبشر لحمايتهم من الفناء الذي أراده لهم زيوس. يظل صامداً متحدياً طوال المسرحية رغم تكبيله بالحديد في صخرة معزولة.'
+      },
+      {
+        name: 'كراتوس وبيا — القوة والعنف',
+        role: 'خادمان مخلصان لزيوس يمثلان القوة والعنف',
+        desc: 'يظهران في المشهد الافتتاحي لتنفيذ أمر زيوس، فيقودان بروميثيوس إلى جبال القوقاز ويراقبان بدقة عملية تكبيله لضمان عدم إفلاته.'
+      },
+      {
+        name: 'هيفايستوس — الشخصية الحائرة',
+        role: 'إله الحدادة والنار المكلف بصنع القيود',
+        desc: 'يتعاطف مع بروميثيوس لأنه إله قريب له، لكنه ينفذ الأوامر خوفاً من بطش زيوس وطاعةً عمياء له.'
+      },
+      {
+        name: 'أوكيانوس — صوت الواقعية',
+        role: 'إله المحيطات والبحار ونسيب بروميثيوس',
+        desc: 'يزوره محاولاً التوسط له عند زيوس، ويمثل صوت «الواقعية والبراغماتية»، فينصحه بالخضوع لتجنب مزيد من العذاب، لكن بروميثيوس يرفض وصايته كبرياءً وخوفاً عليه من غضب زيوس.'
+      },
+      {
+        name: 'آيو — الضحية البشرية',
+        role: 'عذراء بشرية حولتها غيرة هيرا إلى بقرة هائمة',
+        desc: 'تلتقي ببروميثيوس في منفاه وتشاركه الشكوى من ظلم زيوس وهيرا. يكشف لها بروميثيوس عبر «المسرحية النبوئية» مستقبل عذابها، وأن أحد أحفادها (هرقل) سيكون المنقذ الذي يفك قيوده.'
+      },
+      {
+        name: 'هيرميس — رسول التهديد',
+        role: 'رسول الآلهة والأجير المطيع لزيوس',
+        desc: 'يظهر في المشهد الأخير أداةً للتهديد، يطالب بروميثيوس بالكشف عن النبوءة السرية التي تهدد عرش زيوس، وعندما يرفض بروميثيوس يطلق هيرميس لعنة زيوس الأخيرة التي تقذف بالصخرة في أعماق الأرض.'
+      },
+      {
+        name: 'جوقة عذارى الأوقيانيد',
+        role: 'بنات أوكيانوس · يمثلن التعاطف الإنساني والوجداني',
+        desc: 'يستمعن إلى قصة بروميثيوس ويبكين، وفي نهاية المسرحية يخترن البقاء والموت معه تحت أنقاض الصخرة بدلاً من التخلي عنه.'
+      }
+    ];
+
+    const plotData = [
+      {
+        num: 1,
+        title: 'موقف التكبيل والافتتاح',
+        tag: 'التنفيذ الصارم',
+        desc: 'تبدأ المسرحية بمشهد قمعي عنيف حيث يقود «كراتوس» موقف «هيفايستوس» المتردد لتثبيت «بروميثيوس» في جبال القوقاز، ويتجلى هنا موقف الخوف من السلطة مقابل التعاطف العاجز.'
+      },
+      {
+        num: 2,
+        title: 'مناجاة الطبيعة',
+        tag: 'الاعتراض الصامت',
+        desc: 'بعد رحيل الجلادين، ينفجر بروميثيوس بالشكوى للطبيعة (الهواء، الأنهار، الشمس) معبراً عن ألمه، لكنه يؤكد معرفته الحقة وبصيرته، وهو ما يميز موقف الصمود المبني على المعرفة.'
+      },
+      {
+        num: 3,
+        title: 'عرض المساعدات والحوار مع أوكيانوس',
+        tag: 'رفض المساومة',
+        desc: 'يعرض أوكيانوس حلولاً دبلوماسية، لكن هذا الموقف يعكس المواجهة بين البراغماتية والكبرياء؛ إذ يرفض بروميثيوس الانحناء ويرى أن التفاوض مع الطاغية مذلة.'
+      },
+      {
+        num: 4,
+        title: 'دخول «آيو» والنبوءة المستقبلية',
+        tag: 'اتحاد الضحايا',
+        desc: 'يمثل لقاء بروميثيوس بـ«آيو» نقطة تحول عاطفية وسردية؛ يسرد لها الأحداث المستقبلية ويؤكد أن عذابهما مشترك، ويكشف عن السر الخفي: أن زيوس سيتزوج امرأة تلد ابناً يطيح به، وأن هرقل سيحرر بروميثيوس. هذا الموقف يقلب ميزان القوى ذهنياً، فالإله المقيد يمتلك الأسرار ومفتاح مصير الإله الحاكم.'
+      },
+      {
+        num: 5,
+        title: 'المواجهة النهائية والزلزال',
+        tag: 'القدرة والاستسلام',
+        desc: 'يأتي هيرميس مهدداً بعقوبات أشد (النسر الذي ينهش الكبد والصاعقة) إن لم يتكلم بروميثيوس. ينتهي المقطع بـ«موقف التمرد الأقصى»، حيث يرفض بروميثيوس التراجع، فتضرب الصواعق المدمرة وتنهار الأرض لتطويه في باطنها مع الجوقة التي رفضت تركه.'
+      }
+    ];
+
+    const textsData = [
+      {
+        id: 'part1',
+        title: '1. افتتاحية كراتوس وهيفايستوس (الأبيات 1–35)',
+        greek: `Χθονὸς μὲν ἐς τηλουρὸν ἥκομεν πέδον,
+Σκύθην ἐς οἶμον, ἄβατον εἰς ἐρημίαν.
+Ἥφαιστε, σοὶ δὲ χρὴ μέλειν ἐπιστολὰς
+ἅς σοι πατὴρ ἐφεῖτο, τόνδε πρὸς πέτραις
+ὑψηλοκρήμνοις τὸν λεωργὸν ὀχμάσαι
+ἀδαμαντίνων δεσμῶν ἐν ἀρρήκτοις πέδαις.
+τὸ σὸν γὰρ ἄνθος, παντέχνου πυρὸς σέλας,
+θνητοῖσι κλέψας ὤπασεν· τοιᾶσδέ τοι
+ἁμαρτίας σφε δεῖ θεοῖς δοῦναι δίκην,
+ὡς ἂν διδαχθῇ τὴν Διὸς τυραννίδα
+στέργειν, φιλανθρώπου δὲ παύεσθαι τρόπου.
+
+Κράτος Βία τε, σφῷν μὲν ἐντολὴ Διὸς
+ἔχει τέλος δὴ κοὐδὲν ἐμποδὼν ἔτι·
+ἐγὼ δ' ἄτολμός εἰμι συγγενῆ θεὸν
+δῆσαι βίᾳ φάραγγι πρὸς δυσχειμέρῳ.
+πάντως δ' ἀνάγκη τῶνδέ μοι τόλμαν σχεθεῖν·
+ἐξωριάζειν γὰρ πατρὸς λόγους βαρύ.
+τῆς ὀρθοβούλου Θέμιδος αἰπυμῆτα παῖ,
+ἄκοντά σ' ἄκων δυσλύτοις χαλκεύμασι
+προσπασσαλεύσω τῷδ' ἀπανθρώπῳ πάγῳ
+ἵν' οὔτε φωνὴν οὔτε του μορφὴν βροτῶν
+ὄψει, σταθευτὸς δ' ἡλίου φοίβῃ φλογί
+χροιᾶς ἀμείψεις ἄνθος· ἀσμένῳ δέ σοι
+ἡ ποικιλείμων νὺξ ἀποκρύψει φάος,
+πάχνην θ' ἑῴαν ἥλιος σκεδᾷ πάλιν·
+αἰεὶ δὲ τοῦ παρόντος ἀχθηδὼν κακοῦ
+τρύσει σ'· ὁ λωφήσων γὰρ οὐ πέφυκέ πω.
+τοιαῦτ' ἐπηύρου τοῦ φιλανθρώπου τρόπου.
+θεὸς θεῶν γὰρ οὐχ ὑποπτήσσων χόλον
+βροτοῖσι τιμὰς ὤπασας πέρα δίκης.
+ἀνθ' ὧν ἀτερπῆ τήνδε φρουρήσεις πέτραν
+ὀρθοστάδην, ἄϋπνος, οὐ κάμπτων γόνυ·
+πολλοὺς δ' ὀδυρμοὺς καὶ γόους ἀνωφελεῖς
+φθέγξῃ· Διὸς γὰρ δυσπαραίτητοι φρένες·
+ἅπας δὲ τραχὺς ὅστις ἂν νέον κρατῇ.`,
+        arabic: `كراتوس: لقد وصلنا إلى بقعة نائية بعيدة من الأرض، إلى مسار سكيثي، إلى برية معزولة لا تُطرق. يا هيفايستوس، عليك أن تهتم بالأوامر التي أمرك بها الأب (زيوس)، بأن تثبّت هذا المجرم المتمرد عند صخور شاهقة في قيود لا تنكسر من أغلال فولاذية/ألماسية. فإنه قد سرق ومنح الفانين زهرة نارك، بريق النار المتقنة لكل حرفة؛ ومقابل مثل هذه الخطيئة يجب أن يدفع للآلهة الجزاء، لكي يتعلم أن يرضى باستبداد زيوس، وأن يكفّ عن طبعه المحب للبشر.
+
+هيفايستوس: يا كراتوس وبيا، إن أمر زيوس لكما قد بلغ نهايته ولم يعد هناك ما يعترض؛ أما أنا فإني أفتقر إلى الجرأة لأن أقيّد قسراً إلهاً قريباً لي عند هاوية عاصفة الشتاء. ومع ذلك فإنه لزامٌ عليّ بكل حال أن أتحلى بالجرأة على هذه الأمور؛ فإن الاستهانة بكلمات الأب أمر ثقيل.
+
+هيفايستوس (مخاطباً بروميثيوس): يا ابن ثيميس ذات الرأي السديد، يا ذا التدبير المتعالي، سأسمّرك كارهاً وأنا كاره بقيود معدنية عسيرة الحل على هذا الجرف الذي لا إنس فيه، حيث لن ترى صوتاً ولا هيئة لأحد من البشر، وستبدّل مشوياً بلهيب الشمس اللامع نضرة لونك؛ وسيكون من دواعي سرورك أن يحجب الليل ذو الرداء الموشّى ضوء النهار، ثم تعود الشمس فتبدد صقيع الفجر؛ ودائماً سينهكك ثقل الشر الحاضر، إذ لم يُولد بعد من سيخفف عنك. هذا ما جنيته من مسلكك المحب للبشر؛ لأنك كإلهٍ لم تخشَ غضب آلهة الآلهة، فمنحت البشر امتيازات تتجاوز العدل. وبدلاً من ذلك ستحرس هذه الصخرة الموحشة واقفاً منتصباً، بلا نوم، دون أن تثني ركبة؛ وستطلق أنيناً كثيراً ونحيباً لا جدوى منه، فإن قلب زيوس عسير الاسترضاء، وكل من يحكم حكماً حديثاً يكون قاسياً.`
+      },
+      {
+        id: 'part2',
+        title: '2. جدال التكبيل وتبادل المواقف (الأبيات 36–87)',
+        greek: `ΚΡΑΤΟΣ: εἶεν, τί μέλλεις καὶ κατοικτίζῃ μάτην; …
+ΗΦΑΙΣΤΟΣ: τὸ συγγενές τοι δεινὸν ἥ θ' ὁμιλία. …
+ΚΡΑΤΟΣ: σύμφημ'· ἀνηκουστεῖν δὲ τῶν πατρὸς λόγων οἷόν τε πῶς; …
+ΗΦΑΙΣΤΟΣ: αἰεί γε δὴ νηλὴς σὺ καὶ θράσους πλέως. …
+ΚΡΑΤΟΣ: ἄκος γὰρ οὐδὲν τόνδε θρηνεῖσθαι … ἅπαντ' ἐπαχθῆ πλὴν θεοῖσι κοιρανεῖν· ἐλεύθερος γὰρ οὔτις ἐστὶ πλὴν Διός. …
+ΗΦΑΙΣΤΟΣ: ἔγνωκα τοῖσδε κοὐδὲν ἀντειπεῖν ἔχω. …
+ΚΡΑΤΟΣ: βαλών νιν ἀμφὶ χερσὶν ἐγκρατεῖ σθένει ῥαιστῆρι θεῖνε, πασσάλευε πρὸς πέτραις. …
+ΗΦΑΙΣΤΟΣ: περαίνεται δὴ κοὐ ματᾷ τοὔργον τόδε. …
+ΚΡΑΤΟΣ: ἄρασσε μᾶλλον, σφίγγε, μηδαμῇ χάλα. … καὶ τήνδε νῦν πόρπασον ἀσφαλῶς, ἵνα μάθῃ σοφιστὴς ὢν Διὸς νωθέστερος. …
+ΗΦΑΙΣΤΟΣ: πλὴν τοῦδ' ἂν οὐδεὶς ἐνδίκως μέμψαιτό μοι. …
+ΚΡΑΤΟΣ: ἀδαμαντίνου νῦν σφηνὸς αὐθάδη γνάθον στέρνων διαμπὰξ πασσάλευ' ἐρρωμένως. …
+ΗΦΑΙΣΤΟΣ: αἰαῖ, Προμηθεῦ, σῶν ὑπερστένω πόνων. …
+ΚΡΑΤΟΣ: σὺ δ' αὖ κατοκνεῖς τῶν Διός τ' ἐχθρῶν ὕπερ στένεις; … χώρει κάτω, σκέλη δὲ κίρκωσον βίᾳ. …
+ΗΦΑΙΣΤΟΣ: καὶ δὴ πέπρακται τοὔργον οὐ μακρῷ πόνῳ. …
+ΚΡΑΤΟΣ: ἐρρωμένως νῦν θεῖνε διατόρους πέδας … τὴν δ' ἐμὴν αὐθαδίαν ὀργῆς τε τραχύτητα μὴ 'πίπλησσέ μοι. …
+ΗΦΑΙΣΤΟΣ: στείχωμεν, ὡς κώλοισιν ἀμφίβληστρ' ἔχει. …
+ΚΡΑΤΟΣ: ἐνταῦθα νῦν ὕβριζε καὶ θεῶν γέρα συλῶν ἐφημέροισι προστίθει. … ψευδωνύμως σε δαίμονες Προμηθέα καλοῦσιν· αὐτὸν γάρ σε δεῖ προμηθέως …`,
+        arabic: `كراتوس: هيا، لِمَ تتباطأ وتتحسر عبثاً؟ لِمَ لا تبغض الإله الأشد كراهية للآلهة، الذي خان حظك ومقامك لصالح الفانين؟
+هيفايستوس: إن القرابة والصحبة لأمر عظيم الشأن.
+كراتوس: أوافقك؛ ولكن كيف يمكن عصيان كلمات الأب؟ ألا تخشى هذا أكثر؟
+هيفايستوس: إنك دائماً قاسي القلب ومفعم بالجرأة.
+كراتوس: لا نفع في رثاء هذا؛ فلا تتعب نفسك عبثاً فيما لا يجدي بشيء… كل شيء شاق إلا أن يحكم المرء بين الآلهة، فليس أحد حراً سوى زيوس.
+هيفايستوس: قد أدركت هذا ولا أملك أن أردّ عليه بشيء.
+كراتوس: ألقِ القيود حول يديه بقوة محكمة، واضرب بالمطرقة الثقيلة، وثبّته بالمسامير إلى الصخور.
+هيفايستوس: ها إن العمل يُنجز ولا يذهب سدى.
+كراتوس: اضرب بقوة أكبر، وشُدّ بإحكام، ولا تُرخِ أبداً… والآن اربط هذه الذراع بإحكام، ليتعلم — وهو المتفنن في الحيل — أنه أبطأ وأضعف من زيوس.
+هيفايستوس: سوى هذا لن يلومني أحد بحق.
+كراتوس: والآن دُقّ بقوة نافذاً رأس إسفين فولاذي/ألماسي عنيد عبر الصدر من جانب إلى جانب.
+هيفايستوس: آه يا بروميثيوس، إنني لأنوح على آلامك.
+كراتوس: أوَتتردد أنت من جديد وتنوح على أعداء زيوس؟ احذر أن تشفق يوماً على نفسك… انزل إلى الأسفل، وقيّد الساقين بالقوة.
+هيفايستوس: وها قد تم العمل دون عناء طويل.
+كراتوس: اضرب الآن بقوة في القيود النافذة… ولا تعاتبني على عنادي وصلابة غضبي.
+هيفايستوس: لنمضِ، فقد صارت الشباك والأغلال محيطة بأطرافه.
+كراتوس: هنا الآن تفاخر وتطاول، واسلب امتيازات الآلهة وأضفها إلى أبناء اليوم الفانين! فكيف يستطيع الفانون أن ينزحوا عنك شيئاً من هذه الآلام؟ إن الآلهة تدعوك «بروميثيوس» (المتبصر) زوراً باسم لا يطابق حقيقتك؛ فأنت نفسك تحتاج إلى من يتبصر لأجلك الطريقة التي ستنفلت بها من هذه الصنعة المحكمة.`
+      },
+      {
+        id: 'part3',
+        title: '3. مناجاة بروميثيوس للطبيعة (الأبيات 88–100)',
+        greek: `ΠΡΟΜΗΘΕΥΣ: ὦ δῖος αἰθὴρ καὶ ταχύπτεροι πνοαί,
+ποταμῶν τε πηγαί, ποντίων τε κυμάτων
+ἀνήριθμον γέλασμα, παμμῆτόρ τε γῆ,
+καὶ τὸν πανόπτην κύκλον ἡλίου καλῶ·
+ἴδεσθέ μ' οἷα πρὸς θεῶν πάσχω θεός.
+δέρχθηθ' οἵαις αἰκείαισιν
+διακναιόμενος τὸν μυριετῆ
+χρόνον ἀθλεύσω. τοιόνδ' ὁ νέος
+ταγὸς μακάρων ἐξηῦρ' ἐπ' ἐμοὶ
+δεσμὸν ἀεικῆ. φεῦ φεῦ, τὸ παρὸν
+τό τ' ἐπερχόμενον πῆμα στενάχω,
+πῇ ποτε μόχθων χρὴ τέρματα τῶνδ' ἐπιτεῖλαι.`,
+        arabic: `بروميثيوس: يا أيها الأثير الإلهي، ويا أيتها الرياح السريعة الأجنحة، وينابيع الأنهار، ويا تبسّم أمواج البحر الذي لا يُحصى، ويا أيتها الأرض الأم الجامعة لكل شيء، وأدعوك يا قرص الشمس الذي يرى كل شيء: انظروا إليّ، أيّ آلام أقاسيها أنا الإله من قِبل الآلهة. أبصروا بأيّ صنوف الإهانات والتعذيب سأكابد وأنا أُنهك طوال أمدٍ يمتد لآلاف السنين. مثل هذا القيد المشين ابتكره ضدي القائد الجديد للآلهة السعداء. آهٍ آهٍ، إنني لأئنّ من البلاء الحاضر والمقبل، متى يا تُرى يجب أن تلوح نهاية لهذه المحن والآلام؟`
+      }
+    ];
+
+    const grammarAnalysisData = [
+      {
+        verses: 'البيت 1',
+        group: '1–3',
+        grammar: 'χθονός: اسم مجرور/مضاف إليه (Genitive) مفرد مؤنث من χθών (الأرض)؛ μὲν: أداة تمهيدية؛ ἐς: حرف جر متبوع بالنصب؛ τηλουρόν: صفة نصب مفرد محايد (ناءٍ بعيد)؛ ἥκομεν: فعل مضارع إخباري متكلم جمع من ἥκω (وصلنا)، الفاعل «نحن»؛ πέδον: اسم نصب مفرد محايد (أرض/سهل)، شبه جملة مكانية تفيد الغاية (Accusative of Goal).',
+        rhetoric: 'الصفة المركبة τηλουρόν تؤكد البعد السحيق، والمضارع في ἥκομεν يفيد استقرار الوصول في المكان النائي.'
+      },
+      {
+        verses: 'البيت 2',
+        group: '1–3',
+        grammar: 'Σκύθην: صفة/اسم منسوب نصب مفرد مذكر (سكيثي)؛ ἐς / εἰς: حرف جر؛ οἶμον: اسم نصب مفرد مذكر (مسار/طريق)، شبه جملة اتجاهية؛ ἄβατον: صفة نصب مفرد مؤنث (غير مطروق)؛ ἐρημίαν: اسم نصب مفرد مؤنث (برية معزولة)، شبه جملة مكانية ثانية.',
+        rhetoric: 'توالي النصب وحروف الجر يبرز قسوة البرية السكيثية وعزلتها التي تلائم شدة العقوبة.'
+      },
+      {
+        verses: 'البيت 3',
+        group: '1–3',
+        grammar: 'Ἥφαιστε: منادى مفرد مذكر؛ σοί: ضمير مخاطب في حالة الداتيف (Dative) (عليك/لك)؛ δὲ: أداة ربط؛ χρὴ: فعل غير شخصي/أداة إلزام (يجب)؛ μέλειν: مصدر مضارع من μέλω (يعني/يهتم)، مسند إلى χρὴ؛ ἐπιστολάς: اسم نصب جمع مؤنث (أوامر/تكليفات)، مفعول به للمصدر.',
+        rhetoric: 'الوجوب بـ χρὴ ينفي التخيير ويؤكد حتمية الأمر الصادر من زيوس.'
+      },
+      {
+        verses: 'الأبيات 4–6',
+        group: '4–18',
+        grammar: 'ἅς: اسم موصول نصب جمع مؤنث يعود على الأوامر؛ πατήρ: فاعل مرفوع (الأب زيوس)؛ ἐφεῖτο: فعل ماضٍ متوسط/أمر (ἐφίημι: أمر/كلّف)؛ τόνδε / λεωργόν: مفعول به نصب (هذا المجرم المتمرد)؛ ὑψηλοκρήμνοις πέτραις: داتيف المكان (الصخور الشاهقة)؛ ἀρρήκτοις πέδαις: داتيف الوسيلة (أغلال لا تتكسر)؛ ὀχμάσαι: مصدر غرضي لتثبيته بإحكام.',
+        rhetoric: 'لفظة λεωργόν تعكس النظرة القاسية للسلطة، والصفات تبرز العذاب المطلق والقيود التي لا تنكسر.'
+      },
+      {
+        verses: 'الأبيات 7–12',
+        group: '4–18',
+        grammar: 'τὸ σὸν ἄνθος: تركيب اسمي في محل النصب (زهرة/بهاء نارك)؛ παντέχνου πυρός: مضاف إليه (النار المتقنة/المبدعة)؛ κλέψας: اسم فاعل/معطوف ماضٍ (سارقاً)؛ ὤπασεν: فعل ماضٍ (منح/أعطى)؛ θνητοῖσι: داتيف الجمع (للفانين)؛ δίκην δοῦναι: تعبير اصطلاحي/مصدر (أن يؤدي العقاب/يدفع الثمن)؛ τυραννίδα: مفعول به (حكم الاستبداد).',
+        rhetoric: 'ἄνθος ترفع من شأن النار الحضاري، بينما δίκην δοῦναι يؤطر الصراع في قالب قانوني جزائي.'
+      },
+      {
+        verses: 'الأبيات 13–18',
+        group: '4–18',
+        grammar: 'Κράτος / Βία: فاعل مرفوع (القوة والعنف)؛ σφῷν: ضمير مثنى داتيف (لكما)؛ ἐντολή: مبتدأ (الأمر)؛ ἔχει τέλος: خبر (اكتمل ونُفّذ)؛ ἐγὼ δ\' ἄτολμός εἰμι: جملة اسمية (أنا عاجز/غير جريء)؛ συγγενῆ θεόν: مفعول به (إلهاً قريباً لي).',
+        rhetoric: 'التناقض الصريح بين الأداء الآلي للأمر عند كراتوس والتردد العاطفي والإنساني لهيفايستوس بسبب القرابة (συγγενῆ).'
+      },
+      {
+        verses: 'الأبيات 19–27',
+        group: '19–42',
+        grammar: 'ἄκοντα: صفة نصب (كارهاً رغماً عنك)؛ ἄκων: صفة رفع (كارهاً رغماً عني)؛ δυσλύτοις χαλκεύμασι: داتيف الوسيلة (بقيود صلبة عصية على الفك)؛ προσπασσαλεύσω: فعل مستقبل (سأسمّرك/سأثبتك)؛ ἀπανθρώπῳ πάγῳ: داتيف المكان (على جرف لا بشر فيه).',
+        rhetoric: 'الجناس الصرفي وتعدد الحالات الإعرابية في ἄκοντά σ\' ἄκων يعبر عن ذروة الإجبار والتشاركية في العذاب بين المعاقِب والمعاقَب.'
+      },
+      {
+        verses: 'الأبيات 28–35',
+        group: '19–42',
+        grammar: 'φωνήν / μορφήν: معطوفات منصوبة مفعول به لـ ὄψει (لن ترى صوتاً ولا شكل إنسان)؛ σταθευτός: اسم فاعل حالي (مشوياً بالشمس)؛ φοίβῃ φλογί: داتيف الوسيلة (بوهج/لهيب لامع)؛ ὀρθοστάδην, ἄϋπνος, οὐ κάμπτων γόνυ: أحوال وجملة حالية تصف الهيئة (قائماً، بلا نوم، دون إحناء ركبة)؛ ἅπας δὲ τραχὺς ὅστις ἂν νέον κρατῇ: جملة حكمية (كل من يحكم حديثاً يتسم بالصلابة والقسوة).',
+        rhetoric: 'تراكم التفاصيل الجسدية يبرز العذاب الأبدي، والحكمة في البيت 35 تضع تحليلاً سياسياً لطبيعة سلطة زيوس الناشئة.'
+      },
+      {
+        verses: 'الأبيات 36–42',
+        group: '19–42',
+        grammar: 'εἶεν: أداة استئناف وسخط؛ τί μέλλεις: استفهام إنكاري مضارع (لماذا تتوانى؟)؛ κατοικτίζῃ: مضارع متوسط (تتحسر/تتردد شفقة)؛ μάτην: ظرف (بلا جدوى)؛ ἔχθιστον: صيغة تفضيل عالية من ἐχθρός (الأكثر كراهية للآلهة)؛ γέρας: مفعول به (هبتك وحقك)؛ προὔδωκεν: فعل ماضٍ (خانها وأسلمها).',
+        rhetoric: 'الأسلوب الحاد والجاف لكراتوس يهاجم المشاعر الإنسانية ويرى الشفقة أمراً يضيع وقت السلطة.'
+      },
+      {
+        verses: 'الأبيات 43–50',
+        group: '43–80',
+        grammar: 'συγγένεια / ὁμιλία: مبتدأ مرفوع (القرابة والصحبة أمر مهيب)؛ ἀνηκουστεῖν: مصدر معتمد على الاستفهام οἷόν τε (كيف يمكن عصيان أوامر الأب؟)؛ ἄκος: مبتدأ (لا دواء/علاج للنحيب)؛ ἐλεύθερος οὐδείς ἐστι πλὴν Διός: جملة اسمية استثنائية حاسمة (لا أحد حر إلا زيوس).',
+        rhetoric: 'البيت 50 يمثل القاعدة الفلسفية الأساسية في النص التي تلخص طبيعة النظام الاستبدادي المطلق.'
+      },
+      {
+        verses: 'الأبيات 51–60',
+        group: '43–80',
+        grammar: 'ἔγνωκα: فعل ماضٍ تام (أدركت ذلك تماماً)؛ τοῖσδε: مفعول به/داتيف (الأغلال والأطواق)؛ καθεῖρξον, ἄρασσε, σφίγγε: تتابع أفعال أمر بصيغة الحث والعنف (أحكم، اضرب، شُدّ القيود بقوة)؛ δυσεκλύτως: ظرف (بصعوبة الفك).',
+        rhetoric: 'توالي أفعال الأمر يعكس التسلط المباشر والإشراف الصارم على تنفيذ العقوبة دون تهاون.'
+      },
+      {
+        verses: 'الأبيات 61–70',
+        group: '43–80',
+        grammar: 'σοφιστής: اسم مرفوع (المحتال/المتفنن في الحيل)؛ νωθέστερος: صفة مقارنة (أبطأ حركة وحيلة من زيوس)؛ διαμπὰξ πασσάλευε: فعل أمر وظرف (دُقّ الوتد واخترق به)؛ ἀδαμαντίνου σφηνός: مضاف إليه (إسفين الفولاذ/الألماس)؛ αἰαῖ, ὑπερστένω: جملة نداء ورثاء (آه، إنني لأنوح على آلامك).',
+        rhetoric: 'اختراق الصدر بالوتد الألماسي صورة تنفيذية بالغة القسوة للتقييد، وصرخة هيفايستوس تعكس بقية الوجدان.'
+      },
+      {
+        verses: 'الأبيات 71–80',
+        group: '43–80',
+        grammar: 'κατοκνεῖς / στένεις: مضارع (أتتردد مجدداً وتنوح على أعداء زيوس؟)؛ οἰκτιεῖς: مستقبل (ستجلب الشفقة والويل لنفسك)؛ δυσθέατον θέαμα: مفعول به (منظراً يثير الفزع)؛ χώρει, κίρκωσον, θεῖνε: أوامر تنفيذية حاسمة (انطلق، قيّد، اضرب)؛ πέπρακται τοὔργον: صيغة تام/مبني للمجهول (أُنجز العمل وانتهى الأمر)؛ αὐθαδίαν… μὴ ἐπιπλήσσέ μοι: نهي متبوع بالداتيف (لا تعاتبني على عنادي وقسوة طباعي).',
+        rhetoric: 'يختتم المشهد بإعلان هيفايستوس إتمام القيد، بينما يصر كراتوس على التباهي بالقسوة والعناد بلا ندم.'
+      }
+    ];
+
+    const state = {
+      mode: 'slide',
+      slideIndex: 0,
+      bgTab: 'myth',
+      plotStep: 1,
+      textPart: 'part1',
+      grammarGroup: 'all',
+      grammarQuery: '',
+      activeCueId: 'cue1',
+      showSubtitles: true,
+      customVideoUrl: null
+    };
+
+    const appContainer = document.getElementById('appContainer');
+    const chapterNav = document.getElementById('chapterNav');
+    const btnSlideMode = document.getElementById('btnSlideMode');
+    const btnReadingMode = document.getElementById('btnReadingMode');
+    const btnPrint = document.getElementById('btnPrint');
+
+    function getCueAtTime(sec) {
+      return videoCues.find(c => sec >= c.start && sec < c.end) || videoCues[videoCues.length - 1];
+    }
+
+    function renderChapterNav() {
+      chapterNav.innerHTML = chapters.map((ch, idx) => {
+        const activeClass = (state.mode === 'slide' && state.slideIndex === idx) ? 'active' : '';
+        return `<button class="chapter-pill ${activeClass}" data-idx="${idx}" data-id="${ch.id}" type="button">${ch.label}</button>`;
+      }).join('');
+
+      chapterNav.querySelectorAll('.chapter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const id = btn.dataset.id;
+          if (state.mode === 'slide') {
+            state.slideIndex = idx;
+            render();
+          } else {
+            const target = document.getElementById('sec-' + id);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    function renderIntroContent(isSlide) {
+      const tocHtml = contentsList.map(item => `
+        <div class="info-card" style="cursor:pointer;" onclick="${isSlide ? `goToSlide(${item.chapterIdx})` : `scrollToSec(${item.chapterIdx})`}">
+          <h3><span class="verse-badge">${item.num}</span> ${item.title}</h3>
+        </div>
+      `).join('');
+
+      return `
+        <div class="hero-grid" style="margin-bottom: 1.75rem;">
+          <div>
+            <div class="hero-badge">دراسة أدبية ولغوية وتراجيدية</div>
+            <h1 class="hero-h1">بروميثيوس في الأغلال</h1>
+            <div class="hero-greek"><span class="greek-text">Προμηθεὺς Δεσμώτης</span> · <span class="latin-title">Aeschylus</span></div>
+            <p style="color: var(--text-secondary); font-size: 1rem;">
+              المؤلف، البيئة التاريخية والثقافية، الخلفيات الفكرية، الشخصيات والأحداث، النص المسرحي وترجمته، والتحليل الصرفي والنحوي والبلاغي، مدمجة مع الفيديو المترجم والناطق بأسماء الشخصيات.
+            </p>
+          </div>
+          <div class="hero-card">
+            <div class="torch-icon">🔥</div>
+            <div style="font-weight: 800; font-size: 1.1rem; color: var(--gold-bright);">شعلة الوعي والتمرد التراجيدي</div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.4rem;">
+              من صخور القوقاز النائية إلى قلب التراجيديا الكلاسيكية في القرن الخامس قبل الميلاد.
+            </p>
+          </div>
+        </div>
+        <h3 style="color: var(--gold-bright); margin-bottom: 0.85rem; font-size: 1.15rem;">محتويات العرض</h3>
+        <div class="cards-grid-2">${tocHtml}</div>
+      `;
+    }
+
+    function renderAuthorContent() {
+      return `
+        <div class="cards-grid-2" style="margin-bottom: 1.25rem;">
+          <div class="info-card">
+            <h3>«أبو التراجيديا اليونانية»</h3>
+            <p>يُعدّ إسخيلوس واحداً من أبرز شعراء التراجيديا في الأدب اليوناني القديم، ويُعرف بهذا اللقب نظراً لدوره المحوري في تأسيس الفن المسرحي وتطويره.</p>
+          </div>
+          <div class="info-card">
+            <h3>مولده ونشأته</h3>
+            <p>وُلد حوالي عام 525 أو 524 ق.م في مدينة إلفسيس قريباً من أثينا، من أسرة أرستقراطية، وتوفي في صقلية بعد مسيرة حافلة بالانتصارات المسرحية في مهرجان ديونيزيا والاهتمام بالأقنعة والجوقة.</p>
+          </div>
+          <div class="info-card">
+            <h3>تجربة الحرب</h3>
+            <p>عاصر الحروب الفارسية التي خاضها اليونانيون دفاعاً عن مدنهم واستقلالهم، وشارك بنفسه في بعض المعارك ومنها معركة ماراثون عام 490 ق.م، وارتبط اسمه بمعركة سلاميس البحرية عام 480 ق.م.</p>
+          </div>
+          <div class="info-card">
+            <h3>أثرها في فكره</h3>
+            <p>تركت هذه التجارب أثراً عميقاً في رؤيته للحياة، خاصة فيما يتعلق بالحرب والعدالة ومصير الإنسان.</p>
+          </div>
+        </div>
+
+        <div class="stat-row" style="margin-bottom: 1.5rem;">
+          <div class="stat-box"><div class="stat-val">525/524 ق.م</div><div class="stat-lbl">الميلاد — إلفسيس</div></div>
+          <div class="stat-box"><div class="stat-val">صقلية</div><div class="stat-lbl">الوفاة</div></div>
+          <div class="stat-box"><div class="stat-val">490 ق.م</div><div class="stat-lbl">معركة ماراثون</div></div>
+          <div class="stat-box"><div class="stat-val">480 ق.م</div><div class="stat-lbl">معركة سلاميس</div></div>
+        </div>
+
+        <h3 style="color: var(--gold-bright); margin-bottom: 0.85rem; font-size: 1.15rem;">مكانته الأدبية وإنجازاته</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+          يحتل إسخيلوس مكانة بارزة في تاريخ الأدب اليوناني بصفته أحد شعراء التراجيديا الثلاثة الكبار إلى جانب سوفوكليس ويوريبيديس، وقد أسهم في تطوير البناء الفني للمسرح اليوناني:
+        </p>
+        <div class="cards-grid-3" style="margin-bottom: 1.15rem;">
+          <div class="info-card">
+            <h3>1. الممثلون والجوقة</h3>
+            <p>زيادة عدد الممثلين على المسرح وتطوير العلاقة التفاعلية بين الممثلين والجوقة.</p>
+          </div>
+          <div class="info-card">
+            <h3>2. الصراع الدرامي</h3>
+            <p>الاهتمام بالصراع الدرامي وإبراز التناقض بين الشخصيات.</p>
+          </div>
+          <div class="info-card">
+            <h3>3. اللغة والأسطورة</h3>
+            <p>استخدام اللغة الشعرية والصور البلاغية، وتوظيف الأساطير اليونانية بعمق فكري.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>أعماله المسرحية</h3>
+          <p>ترك إسخيلوس عدداً كبيراً من الأعمال المسرحية، لكن لم يصل إلينا منها بصورة كاملة سوى سبع مسرحيات، من بينها: <strong>الفرس</strong>، <strong>السبعة ضد طيبة</strong>، <strong>الضارعات</strong>، <strong>الأوريستيا</strong>، و<strong>بروميثيوس في الأغلال</strong> (ضمن ثلاثية بروميثيوس الأسطورية).</p>
+        </div>
+      `;
+    }
+
+    function renderEraContent() {
+      return `
+        <div class="cards-grid-3">
+          <div class="info-card">
+            <h3>الإطار العام</h3>
+            <p>تنتمي المسرحية إلى العصر الكلاسيكي اليوناني الذي ازدهر خلال القرن الخامس قبل الميلاد، وهو من أهم عصور الحضارة اليونانية لما حققه من تقدم في الأدب والفلسفة والفنون والعلوم، وتميز بنهضة فكرية وأدبية واسعة خاصة في أثينا، وببروز عدد كبير من الشعراء والمفكرين.</p>
+          </div>
+          <div class="info-card">
+            <h3>الناحية التاريخية</h3>
+            <p>شهد القرن الخامس قبل الميلاد أحداثاً مهمة أبرزها الحروب الفارسية التي خاضتها المدن اليونانية، مثل معركة ماراثون عام 490 ق.م ومعركة سلاميس البحرية عام 480 ق.م، وقد شكلت هذه الأحداث مرحلة مفصلية في تاريخ اليونان وفي تطور الحياة الفكرية والثقافية.</p>
+          </div>
+          <div class="info-card">
+            <h3>الناحية الثقافية</h3>
+            <p>اتسم العصر بالاهتمام الكبير بالفكر والفلسفة والشعر والفنون المسرحية، وبدأ التفكير الفلسفي يتطور مع مناقشة طبيعة الإنسان والكون والحياة والعدالة والحرية، وازدهر الشعر الملحمي والغنائي والمسرح التراجيدي الذي أصبح من أهم مظاهر الإبداع الأدبي.</p>
+          </div>
+        </div>
+        <div class="note-box">
+          من هذا الإطار التاريخي والثقافي ظهرت «بروميثيوس في الأغلال» لتعكس طبيعة الأدب التراجيدي اليوناني في العصر الكلاسيكي، بما اتسم به من عمق فكري وقوة في التعبير واعتماد على الموضوعات الأسطورية لتقديم أفكار إنسانية وفلسفية تتجاوز حدود العصر الذي كُتبت فيه.
+        </div>
+      `;
+    }
+
+    function renderBackgroundsSlide() {
+      const currentBg = backgroundsData.find(b => b.id === state.bgTab) || backgroundsData[0];
+      return `
+        <div class="subtabs">
+          ${backgroundsData.map(b => `
+            <button class="subtab-btn ${b.id === state.bgTab ? 'active' : ''}" data-bg="${b.id}" type="button">${b.title}</button>
+          `).join('')}
+        </div>
+        <div style="margin-bottom: 1rem;"><span class="verse-badge">${currentBg.badge}</span></div>
+        <div class="cards-grid-3">
+          ${currentBg.points.map(pt => `
+            <div class="info-card">
+              <h3>${pt.heading}</h3>
+              <p>${pt.text}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderBackgroundsFull() {
+      return backgroundsData.map(bg => `
+        <div style="margin-bottom: 1.5rem;">
+          <h3 style="color: var(--gold-bright); font-size: 1.15rem; margin-bottom: 0.75rem;">${bg.title} <span class="verse-badge" style="margin-right:0.4rem;">${bg.badge}</span></h3>
+          <div class="cards-grid-3">
+            ${bg.points.map(pt => `
+              <div class="info-card">
+                <h3>${pt.heading}</h3>
+                <p>${pt.text}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCharactersContent() {
+      return `
+        <div class="cards-grid-2">
+          ${charactersData.map(c => `
+            <div class="info-card">
+              <h3>${c.name}</h3>
+              <div style="font-size: 0.84rem; color: var(--gold); margin-bottom: 0.5rem; font-weight: 700;">${c.role}</div>
+              <p>${c.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="note-box">
+          ملاحظة فنية: تتناول هذه الدراسة الشخصيات من خلال أدوارها وعلاقاتها الدرامية في النص المسرحي، وتُستحضر المزهريات والتماثيل الكلاسيكية كإشارات فنية لتقريب تخيل الشخصيات بعيداً عن مشاهد العرض المسرحي المباشر.
+        </div>
+      `;
+    }
+
+    function renderPlotSlide() {
+      const active = plotData.find(p => p.num === state.plotStep) || plotData[0];
+      return `
+        <p style="color: var(--text-secondary); margin-bottom: 1.1rem;">
+          تطور الحبكة: تقوم الحبكة على مواقف محددة تعكس الصراع بين الكبرياء والاستبداد، وتتدرج عبر خمس محطات رئيسية. اضغط على أي موقف لاستعراض تفاصيله:
+        </p>
+        <div class="plot-steps">
+          ${plotData.map(p => `
+            <div class="plot-step ${p.num === state.plotStep ? 'active' : ''}" data-step="${p.num}">
+              <div class="step-num">${p.num}</div>
+              <div class="step-title">${p.title}</div>
+              <div class="step-tag">(${p.tag})</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="info-card" style="border-color: var(--gold-border);">
+          <h3>الموقف ${active.num}: ${active.title} <span class="verse-badge">${active.tag}</span></h3>
+          <p>${active.desc}</p>
+        </div>
+      `;
+    }
+
+    function renderPlotFull() {
+      return `
+        <p style="color: var(--text-secondary); margin-bottom: 1.1rem;">
+          تطور الحبكة: تقوم الحبكة على مواقف محددة تعكس الصراع بين الكبرياء والاستبداد، وتتدرج عبر خمس محطات رئيسية. تبدأ الأحداث بمشهد التكبيل القمعي في جبال القوقاز، وتتصاعد عبر مناجاة بروميثيوس ورفضه للمساومة ولقائه بآيو وكشفه للنبوءة، حتى تبلغ ذروتها في «موقف التمرد الأقصى» حين تنهار الأرض وتطويه مع الجوقة.
+        </p>
+        <div class="cards-grid-2">
+          ${plotData.map(p => `
+            <div class="info-card">
+              <h3><span class="step-num">${p.num}</span> ${p.title} <span class="verse-badge">${p.tag}</span></h3>
+              <p>${p.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderTextsSlide() {
+      const part = textsData.find(t => t.id === state.textPart) || textsData[0];
+      return `
+        <div class="subtabs">
+          ${textsData.map(t => `
+            <button class="subtab-btn ${t.id === state.textPart ? 'active' : ''}" data-textpart="${t.id}" type="button">${t.title}</button>
+          `).join('')}
+        </div>
+        <div class="cards-grid-2">
+          <div>
+            <h3 style="color: var(--gold-bright); margin-bottom: 0.4rem;">النص اليوناني الأصلي</h3>
+            <div class="greek-block">${part.greek.replace(/\n/g, '<br>')}</div>
+          </div>
+          <div>
+            <h3 style="color: var(--gold-bright); margin-bottom: 0.4rem;">الترجمة العربية</h3>
+            <div class="translation-box">${part.arabic.replace(/\n/g, '<br>')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTextsFull() {
+      return textsData.map(part => `
+        <div style="margin-bottom: 1.75rem;">
+          <h3 style="color: var(--gold-bright); font-size: 1.12rem; margin-bottom: 0.65rem;">${part.title}</h3>
+          <div class="cards-grid-2">
+            <div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem;">النص اليوناني الأصلي</div>
+              <div class="greek-block">${part.greek.replace(/\n/g, '<br>')}</div>
+            </div>
+            <div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem;">الترجمة العربية</div>
+              <div class="translation-box">${part.arabic.replace(/\n/g, '<br>')}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getFilteredGrammar() {
+      const q = state.grammarQuery.trim().toLowerCase();
+      return grammarAnalysisData.filter(row => {
+        const matchGroup = state.grammarGroup === 'all' || row.group === state.grammarGroup;
+        const matchQuery = !q ||
+          row.verses.toLowerCase().includes(q) ||
+          row.grammar.toLowerCase().includes(q) ||
+          row.rhetoric.toLowerCase().includes(q);
+        return matchGroup && matchQuery;
+      });
+    }
+
+    function renderAnalysisContent() {
+      const rows = getFilteredGrammar();
+      const groups = [
+        { id: 'all', label: 'جميع الأبيات (1–80)' },
+        { id: '1–3', label: 'الأبيات 1–3' },
+        { id: '4–18', label: 'الأبيات 4–18' },
+        { id: '19–42', label: 'الأبيات 19–42' },
+        { id: '43–80', label: 'الأبيات 43–80' }
+      ];
+
+      return `
+        <p style="color: var(--text-secondary); margin-bottom: 0.9rem;">
+          التحليل الصرفي والنحوي والبلاغي للوحدات النصية من البيت (1) إلى البيت (80) وفق: <strong>Smyth (1920)</strong> و<strong>Liddell &amp; Scott (1996)</strong> و<strong>Aeschylus (1922)</strong>.
+        </p>
+        <div class="filter-bar">
+          ${groups.map(g => `
+            <button class="subtab-btn ${state.grammarGroup === g.id ? 'active' : ''}" data-ggroup="${g.id}" type="button">${g.label}</button>
+          `).join('')}
+          <input id="grammarSearch" class="search-input" type="search" placeholder="ابحث بلفظ يوناني أو عربي أو حالة إعرابية أو دلالة..." value="${state.grammarQuery}" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 13%;">الأبيات</th>
+                <th style="width: 49%;">التحليل الصرفي والنحوي</th>
+                <th style="width: 38%;">الدلالة البلاغية والسياقية</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.length ? rows.map(r => `
+                <tr>
+                  <td><span class="verse-badge">${r.verses}</span></td>
+                  <td>${r.grammar}</td>
+                  <td>${r.rhetoric}</td>
+                </tr>
+              `).join('') : `
+                <tr><td colspan="3" style="text-align:center; padding: 1.5rem; color: var(--text-muted);">لا توجد نتائج مطابقة لبحثك الحالي.</td></tr>
+              `}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderSummaryContent() {
+      return `
+        <h3 style="color: var(--gold-bright); font-size: 1.15rem; margin-bottom: 0.85rem;">خلاصة القواعد الصرفية والنحوية</h3>
+        <div class="cards-grid-2" style="margin-bottom: 1.25rem;">
+          <div class="info-card">
+            <h3>حالات الأسماء (Cases) ووظائفها</h3>
+            <ul>
+              <li><strong>الرفع (Nominative):</strong> للفاعلية والخبرية.</li>
+              <li><strong>النصب (Accusative):</strong> للمفعول المباشر والغايات المكانية مع <span class="greek-text">ἐς / εἰς</span>.</li>
+              <li><strong>الجر (Genitive):</strong> للملكية والسببية والحدود.</li>
+              <li><strong>الداتيف (Dative):</strong> للوسيلة والأداة والشخص المُلزَم.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>التراكيب الإلزامية وأفعال الأمر</h3>
+            <ul>
+              <li><strong>صيغة الإلزام:</strong> صيغة <span class="greek-text">χρὴ / δεῖ</span> + المصدر + الضمير تفرض الهيمنة وتحدد الأدوار.</li>
+              <li><strong>تتابع أفعال الأمر:</strong> يعكس التتابع السريع لأفعال الأمر (<span class="greek-text">ἄρασσε, σφίγγε, χώρει, κίρκωσον, θεῖνε</span>) الطابع العسكري الصارم للسلطة.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="color: var(--gold-bright); font-size: 1.15rem; margin-bottom: 0.85rem;">المراجع والمصادر المعتمدة</h3>
+        <div class="cards-grid-3">
+          <div class="info-card">
+            <h3>1. Smyth, H. W. (1920)</h3>
+            <p><strong>Greek Grammar.</strong> Harvard University Press.<br>المرجع الأساسي لقواعد اللغة اليونانية القديمة والتحليل الصرفي والنحوي.</p>
+          </div>
+          <div class="info-card">
+            <h3>2. Liddell, H. G., &amp; Scott, R. (1996)</h3>
+            <p><strong>A Greek-English Lexicon.</strong> Oxford University Press.<br>قاموس ليدل وسكوت المعجمي لشرح المفردات.</p>
+          </div>
+          <div class="info-card">
+            <h3>3. Aeschylus. (1922)</h3>
+            <p><strong>Prometheus Bound.</strong> Ed. H. W. Smyth, Loeb Classical Library, Harvard University Press.<br>نص المسرحية المعتمد.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVideoContent() {
+      const videoSrc = state.customVideoUrl || '1120 (online-video-cutter.com).mp4';
+      const activeCue = videoCues.find(c => c.id === state.activeCueId) || videoCues[0];
+
+      return `
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+          الفيديو مدمج مع شريط ترجمة متزامن يحدد <strong>الشخصية المتكلمة</strong> والترجمة العربية الفورية أثناء التشغيل، ويمكنك الضغط على أي سطر حوار للانتقال إلى توقيته مباشرة.
+        </p>
+        <div class="video-layout">
+          <div class="video-shell">
+            <video id="promoVideo" controls preload="metadata" src="${videoSrc}">
+              متصفحك لا يدعم تشغيل الفيديو عبر HTML5.
+            </video>
+
+            <div id="liveCaptionBox" class="live-caption-box" style="${state.showSubtitles ? '' : 'display:none;'}">
+              <div class="speaker-row">
+                <span id="liveSpeaker" class="speaker-badge">${activeCue.character}</span>
+                <span id="liveTime" class="caption-time">${activeCue.timeLabel}</span>
+              </div>
+              <div id="liveAr" class="caption-ar">${activeCue.ar}</div>
+              <div id="liveEl" class="caption-el">${activeCue.el}</div>
+            </div>
+
+            <div class="video-toolbar">
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                <button id="toggleSubsBtn" class="icon-btn" type="button">${state.showSubtitles ? 'إخفاء الترجمة المتزامنة' : 'إظهار الترجمة المتزامنة'}</button>
+                <label class="upload-label" for="localVideoInput">
+                  اختيار ملف الفيديو من الجهاز
+                  <input id="localVideoInput" type="file" accept="video/*" style="display:none;" />
+                </label>
+              </div>
+              <span>الملف: <strong>${state.customVideoUrl ? 'ملف محلي مختار' : '1120 (online-video-cutter.com).mp4'}</strong></span>
+            </div>
+          </div>
+
+          <div class="dialogue-list">
+            ${videoCues.map(cue => `
+              <div class="dialogue-item ${state.activeCueId === cue.id ? 'active' : ''}" data-seek="${cue.start}" data-cueid="${cue.id}">
+                <div class="dialogue-head">
+                  <span class="dialogue-char">${cue.character}</span>
+                  <span class="scene-time">${cue.timeLabel}</span>
+                </div>
+                <div style="font-size: 0.9rem; color: var(--text-primary);">${cue.ar}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    const slideSpecs = [
+      { tag: 'المقدمة والمحتويات', title: 'بروميثيوس في الأغلال — إسخيلوس', subtitle: 'دراسة أدبية ولغوية وتراجيدية', render: () => renderIntroContent(true) },
+      { tag: 'أولاً · التعريف بالمؤلف', title: 'حياة إسخيلوس ومكانته الأدبية وإنجازاته', subtitle: 'أبو التراجيديا اليونانية وأحد شعراء التراجيديا الثلاثة الكبار', render: renderAuthorContent },
+      { tag: 'ثانياً · العصر والبيئة', title: 'التعريف بالعصر والبيئة التاريخية والثقافية', subtitle: 'العصر الكلاسيكي اليوناني في القرن الخامس قبل الميلاد', render: renderEraContent },
+      { tag: 'ثالثاً · الخلفيات الثلاث', title: 'الخلفيات الفكرية للمسرحية', subtitle: 'الأسطورية · الدينية واللاهوتية · الاجتماعية والسياسية', render: renderBackgroundsSlide },
+      { tag: 'رابعاً · الشخصيات', title: 'الشخصيات الرئيسية وعلاقتها بالأحداث', subtitle: 'سبعة كيانات درامية تشكل صراع السلطة والتمرد والشفقة', render: renderCharactersContent },
+      { tag: 'خامساً · تطور الحبكة', title: 'المواقف والأحداث الدرامية الخمسة', subtitle: 'من التكبيل القمعي في القوقاز إلى موقف التمرد الأقصى والزلزال', render: renderPlotSlide },
+      { tag: 'سادساً · النص والترجمة', title: 'النص المسرحي اليوناني الأصلي وترجمته العربية (الأبيات 1–100)', subtitle: 'افتتاحية كراتوس وهيفايستوس · جدال التكبيل · مناجاة الطبيعة', render: renderTextsSlide },
+      { tag: 'سابعاً · التحليل اللغوي', title: 'التحليل الصرفي والنحوي والبلاغي (الأبيات 1–80)', subtitle: 'وفق Smyth (1920) وLiddell & Scott (1996) وAeschylus (1922)', render: renderAnalysisContent },
+      { tag: 'ثامناً · الخلاصة والمراجع', title: 'خلاصة القواعد الصرفية والنحوية والمراجع المعتمدة', subtitle: 'حالات الأسماء، التراكيب الإلزامية، والمصادر العلمية', render: renderSummaryContent },
+      { tag: 'العرض المرئي والترجمة', title: 'فيديو المسرحية المترجم مع أسماء الشخصيات', subtitle: 'ترجمة عربية متزامنة مع الحوار وتحديد الشخصية في كل مشهد', render: renderVideoContent }
+    ];
+
+    function renderSlideView() {
+      const s = slideSpecs[state.slideIndex];
+      const progressPct = ((state.slideIndex + 1) / slideSpecs.length) * 100;
+
+      appContainer.innerHTML = `
+        <div class="progress-track">
+          <div class="progress-fill" style="width: ${progressPct}%;"></div>
+        </div>
+        <section class="slide-stage" aria-live="polite">
+          <div class="slide-meta">
+            <span class="slide-tag">${s.tag}</span>
+            <span class="slide-counter">شريحة ${state.slideIndex + 1} من ${slideSpecs.length}</span>
+          </div>
+          <h2 class="slide-title">${s.title}</h2>
+          <p class="slide-subtitle">${s.subtitle}</p>
+          <div>${s.render()}</div>
+        </section>
+        <div class="slide-controls">
+          <button id="prevSlide" class="nav-btn" type="button" ${state.slideIndex === 0 ? 'disabled' : ''}>← الشريحة السابقة</button>
+          <button id="nextSlide" class="nav-btn" type="button" ${state.slideIndex === slideSpecs.length - 1 ? 'disabled' : ''}>الشريحة التالية →</button>
+        </div>
+      `;
+
+      document.getElementById('prevSlide')?.addEventListener('click', () => {
+        if (state.slideIndex > 0) {
+          state.slideIndex--;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      document.getElementById('nextSlide')?.addEventListener('click', () => {
+        if (state.slideIndex < slideSpecs.length - 1) {
+          state.slideIndex++;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
+
+    function renderReadingView() {
+      const sections = [
+        { id: 'intro', title: 'المقدمة والمحتويات', html: renderIntroContent(false) },
+        { id: 'author', title: 'أولاً: التعريف بالمؤلف ومكانته الأدبية وإنجازاته', html: renderAuthorContent() },
+        { id: 'era', title: 'ثانياً: التعريف بالعصر والبيئة التاريخية والثقافية', html: renderEraContent() },
+        { id: 'backgrounds', title: 'ثالثاً: الخلفيات الثلاث للمسرحية', html: renderBackgroundsFull() },
+        { id: 'characters', title: 'رابعاً: الشخصيات الرئيسية وعلاقتها بالأحداث', html: renderCharactersContent() },
+        { id: 'plot', title: 'خامساً: المواقف والأحداث الدرامية الخمسة', html: renderPlotFull() },
+        { id: 'texts', title: 'سادساً: النص المسرحي اليوناني الأصلي وترجمته العربية (الأبيات 1–100)', html: renderTextsFull() },
+        { id: 'analysis', title: 'سابعاً: التحليل الصرفي والنحوي والبلاغي (الأبيات 1–80)', html: renderAnalysisContent() },
+        { id: 'summary', title: 'ثامناً: خلاصة القواعد الصرفية والنحوية والمراجع المعتمدة', html: renderSummaryContent() },
+        { id: 'video', title: 'فيديو المسرحية المترجم مع أسماء الشخصيات', html: renderVideoContent() }
+      ];
+
+      appContainer.innerHTML = sections.map(sec => `
+        <section id="sec-${sec.id}" class="reading-section">
+          <div class="reading-section-header">
+            <h2 class="reading-section-title">${sec.title}</h2>
+          </div>
+          ${sec.html}
+        </section>
+      `).join('');
+    }
+
+    function syncCaptionUI(cue) {
+      if (!cue) return;
+      state.activeCueId = cue.id;
+      const spEl = document.getElementById('liveSpeaker');
+      const tmEl = document.getElementById('liveTime');
+      const arEl = document.getElementById('liveAr');
+      const elEl = document.getElementById('liveEl');
+      if (spEl) spEl.textContent = cue.character;
+      if (tmEl) tmEl.textContent = cue.timeLabel;
+      if (arEl) arEl.textContent = cue.ar;
+      if (elEl) elEl.textContent = cue.el;
+
+      appContainer.querySelectorAll('.dialogue-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.cueid === cue.id);
+      });
+    }
+
+    function attachDynamicListeners() {
+      appContainer.querySelectorAll('[data-bg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bgTab = btn.dataset.bg;
+          render();
+        });
+      });
+
+      appContainer.querySelectorAll('[data-step]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.plotStep = Number(el.dataset.step);
+          render();
+        });
+      });
+
+      appContainer.querySelectorAll('[data-textpart]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.textPart = btn.dataset.textpart;
+          render();
+        });
+      });
+
+      appContainer.querySelectorAll('[data-ggroup]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.grammarGroup = btn.dataset.ggroup;
+          render();
+        });
+      });
+
+      const searchInput = document.getElementById('grammarSearch');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.grammarQuery = e.target.value;
+          const tbody = appContainer.querySelector('tbody');
+          const rows = getFilteredGrammar();
+          if (tbody) {
+            tbody.innerHTML = rows.length ? rows.map(r => `
+              <tr>
+                <td><span class="verse-badge">${r.verses}</span></td>
+                <td>${r.grammar}</td>
+                <td>${r.rhetoric}</td>
+              </tr>
+            `).join('') : `
+              <tr><td colspan="3" style="text-align:center; padding: 1.5rem; color: var(--text-muted);">لا توجد نتائج مطابقة لبحثك الحالي.</td></tr>
+            `;
+          }
+        });
+      }
+
+      const videoEl = document.getElementById('promoVideo');
+      if (videoEl) {
+        videoEl.addEventListener('timeupdate', () => {
+          const cue = getCueAtTime(videoEl.currentTime);
+          if (cue && cue.id !== state.activeCueId) {
+            syncCaptionUI(cue);
+          }
+        });
+      }
+
+      appContainer.querySelectorAll('[data-seek]').forEach(card => {
+        card.addEventListener('click', () => {
+          const sec = Number(card.dataset.seek);
+          const cueId = card.dataset.cueid;
+          const cue = videoCues.find(c => c.id === cueId);
+          if (cue) syncCaptionUI(cue);
+          if (videoEl) {
+            videoEl.currentTime = sec;
+            videoEl.play().catch(() => {});
+          }
+        });
+      });
+
+      const toggleSubsBtn = document.getElementById('toggleSubsBtn');
+      if (toggleSubsBtn) {
+        toggleSubsBtn.addEventListener('click', () => {
+          state.showSubtitles = !state.showSubtitles;
+          const box = document.getElementById('liveCaptionBox');
+          if (box) box.style.display = state.showSubtitles ? 'flex' : 'none';
+          toggleSubsBtn.textContent = state.showSubtitles ? 'إخفاء الترجمة المتزامنة' : 'إظهار الترجمة المتزامنة';
+        });
+      }
+
+      const localVideoInput = document.getElementById('localVideoInput');
+      if (localVideoInput) {
+        localVideoInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) {
+            if (state.customVideoUrl) URL.revokeObjectURL(state.customVideoUrl);
+            state.customVideoUrl = URL.createObjectURL(file);
+            render();
+          }
+        });
+      }
+    }
+
+    window.goToSlide = function(idx) {
+      state.mode = 'slide';
+      state.slideIndex = idx;
+      btnSlideMode.classList.add('active');
+      btnReadingMode.classList.remove('active');
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.scrollToSec = function(idx) {
+      const ch = chapters[idx];
+      if (!ch) return;
+      const el = document.getElementById('sec-' + ch.id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    function render() {
+      renderChapterNav();
+      if (state.mode === 'slide') {
+        renderSlideView();
+      } else {
+        renderReadingView();
+      }
+      attachDynamicListeners();
+    }
+
+    btnSlideMode.addEventListener('click', () => {
+      state.mode = 'slide';
+      btnSlideMode.classList.add('active');
+      btnReadingMode.classList.remove('active');
+      render();
+    });
+
+    btnReadingMode.addEventListener('click', () => {
+      state.mode = 'reading';
+      btnReadingMode.classList.add('active');
+      btnSlideMode.classList.remove('active');
+      render();
+    });
+
+    btnPrint.addEventListener('click', () => {
+      window.print();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (state.mode !== 'slide') return;
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft' && state.slideIndex < slideSpecs.length - 1) {
+        state.slideIndex++;
+        render();
+      } else if (e.key === 'ArrowRight' && state.slideIndex > 0) {
+        state.slideIndex--;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -2865,5 +2865,35 @@
       );
     })();
   </script>
+  <!-- إصلاح صف الشعارات وعنوان المشروع على الموبايل -->
+  <style>
+    .project-brand-title {
+      unicode-bidi: isolate;
+      direction: ltr;
+    }
+
+    @media (max-width: 768px) {
+      .emblems-row {
+        flex-wrap: nowrap !important;
+        gap: 0.45rem !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      .emblem-box {
+        width: 52px !important;
+        height: 52px !important;
+        flex: 0 0 52px !important;
+        padding: 4px !important;
+        border-radius: 10px !important;
+      }
+
+      .project-brand-title {
+        font-size: 1.02rem !important;
+        padding: 0.28rem 0.6rem !important;
+        white-space: nowrap !important;
+      }
+    }
+  </style>
 </body>
 </html>

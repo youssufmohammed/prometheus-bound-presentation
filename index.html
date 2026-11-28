@@ -2479,70 +2479,85 @@
         font-size: 0.84rem !important;
       }
     }
-  </style>
-  <!-- مؤثرات بصرية موحدة لباقي عناصر الموقع -->
+ <!-- مؤثرات بصرية شغالة ومضمونة على كل عناصر الموقع -->
   <style>
     @keyframes siteSoftFloat {
       0%, 100% {
         transform: translateY(0px);
       }
       50% {
-        transform: translateY(-4px);
+        transform: translateY(-5px);
       }
     }
 
+    @keyframes siteGoldBorderPulse {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(240, 201, 117, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
+      }
+      50% {
+        box-shadow: 0 0 24px rgba(255, 204, 102, 0.42), 0 12px 26px rgba(0, 0, 0, 0.36);
+      }
+    }
+
+    /* حركة خفيفة ومستمرة على شعلة المقدمة */
     .hero-card .torch-icon {
-      animation: siteSoftFloat 4s ease-in-out infinite;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      animation: siteSoftFloat 3.5s ease-in-out infinite !important;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
     }
 
     .hero-card .torch-icon:hover {
-      transform: scale(1.06);
-      border-color: #ffd882;
-      box-shadow: 0 0 22px rgba(255, 193, 102, 0.38);
+      transform: scale(1.08) !important;
+      border-color: #ffd882 !important;
+      box-shadow: 0 0 24px rgba(255, 193, 102, 0.45) !important;
     }
 
+    /* مؤثرات الكروت عند تمرير الماوس */
     .hero-card,
     .info-card,
     .card,
     .quiz-card,
     .content-card,
+    .team-box,
     [class*="-card"] {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.28s ease,
-                  box-shadow 0.28s ease;
+                  box-shadow 0.28s ease !important;
     }
 
     .hero-card:hover,
     .info-card:hover,
     .card:hover,
     .quiz-card:hover,
-    .content-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(240, 201, 117, 0.48);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+    .content-card:hover,
+    .team-box:hover {
+      transform: translateY(-5px) !important;
+      border-color: rgba(255, 213, 126, 0.72) !important;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4), 0 0 18px rgba(240, 201, 117, 0.18) !important;
     }
 
+    /* توهج خفيف للعناوين عند الوقوف عليها */
     h1,
-    .hero-h1,
-    section h2 {
-      transition: text-shadow 0.3s ease, color 0.3s ease;
+    h2,
+    h3,
+    .hero-h1 {
+      transition: text-shadow 0.28s ease, color 0.28s ease !important;
     }
 
     h1:hover,
-    .hero-h1:hover,
-    section h2:hover {
-      text-shadow: 0 0 18px rgba(255, 213, 126, 0.25);
+    h2:hover,
+    h3:hover,
+    .hero-h1:hover {
+      color: #ffd882 !important;
+      text-shadow: 0 0 16px rgba(255, 213, 126, 0.35) !important;
     }
 
+    /* حركة الأزرار والتبويبات */
     button,
     .btn,
     [role="button"],
     .nav-btn,
     .tab-btn {
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.22s ease, filter 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.22s ease, filter 0.2s ease, border-color 0.2s ease !important;
     }
 
     button:hover,
@@ -2550,8 +2565,9 @@
     [role="button"]:hover,
     .nav-btn:hover,
     .tab-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      transform: translateY(-2px) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32) !important;
+      filter: brightness(1.06) !important;
     }
 
     button:active,
@@ -2559,81 +2575,28 @@
     [role="button"]:active,
     .nav-btn:active,
     .tab-btn:active {
-      transform: translateY(0) scale(0.98);
+      transform: translateY(0) scale(0.97) !important;
     }
 
-    .site-reveal-ready {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .site-reveal-visible {
-      opacity: 1;
-      transform: translateY(0);
+    /* نبض خفيف للكارت الرئيسي لاسم المشروع */
+    .project-brand-title {
+      animation: siteGoldBorderPulse 3s ease-in-out infinite !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
       .hero-card .torch-icon,
-      .site-reveal-ready,
-      .site-reveal-visible,
+      .project-brand-title,
       button,
       .btn,
       [role="button"],
       .hero-card,
       .info-card,
-      .card {
+      .card,
+      .team-box {
         animation: none !important;
         transition: none !important;
-        opacity: 1 !important;
-        transform: none !important;
       }
     }
   </style>
-
-  <script>
-    (function () {
-      const targets = Array.from(
-        document.querySelectorAll(
-          'section, .hero-card, .info-card, .card, .team-box'
-        )
-      ).filter((el) => !el.closest('#credits-footer'));
-
-      if (!targets.length) return;
-
-      targets.forEach((el) => el.classList.add('site-reveal-ready'));
-
-      if (!('IntersectionObserver' in window)) {
-        targets.forEach((el) => el.classList.add('site-reveal-visible'));
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('site-reveal-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
-      );
-
-      targets.forEach((el) => observer.observe(el));
-
-      const revealVisibleNow = () => {
-        targets.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight + 40 && rect.bottom > -40) {
-            el.classList.add('site-reveal-visible');
-          }
-        });
-      };
-
-      window.addEventListener('load', revealVisibleNow);
-      document.addEventListener('click', () => setTimeout(revealVisibleNow, 120));
-    })();
-  </script>
 </body>
 </html>

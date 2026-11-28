@@ -2029,7 +2029,7 @@
 
     render();
   </script>
- <!-- قسم الفرق والإشراف في نهاية الموقع -->
+<!-- قسم الفرق والإشراف في نهاية الموقع -->
   <section id="credits-footer" class="credits-section" dir="rtl">
     <div class="credits-card">
       <div class="credits-header">
@@ -2130,22 +2130,23 @@
     }
 
     .emblem-box {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
+      width: 86px;
+      height: 86px;
+      border-radius: 14px;
       background: #ffffff;
       padding: 6px;
-      border: 2.5px solid rgba(240, 201, 117, 0.75);
+      border: 2px solid rgba(240, 201, 117, 0.75);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .emblem-box:hover {
       transform: scale(1.05);
+      border-color: #ffd882;
     }
 
     .emblem-box img {
@@ -2262,8 +2263,9 @@
       }
 
       .emblem-box {
-        width: 66px;
-        height: 66px;
+        width: 70px;
+        height: 70px;
+        border-radius: 12px;
       }
 
       .project-brand-title {

@@ -2018,5 +2018,36 @@
 
     render();
   </script>
+  <!-- تحسين العرض واللمس على الهواتف المحمولة -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0e14" />
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a, .chapter-pill, .subtab-btn, .plot-step, .dialogue-item, .upload-label {
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 0.6rem 0.85rem; }
+      .topbar-inner { gap: 0.55rem; }
+      .brand-title { font-size: 0.92rem; }
+      .mode-btn { padding: 0.35rem 0.7rem; font-size: 0.78rem; }
+      .main-container { margin: 1rem auto 3rem; padding: 0 0.85rem; }
+      .slide-stage, .reading-section { padding: 1.05rem; border-radius: 14px; min-height: auto; }
+      .nav-btn { padding: 0.55rem 0.95rem; font-size: 0.85rem; }
+      .greek-block { font-size: 0.96rem; padding: 0.8rem 0.95rem; }
+      .translation-box { font-size: 1.02rem; padding: 0.85rem 1rem; }
+      .video-shell video { max-height: 240px; }
+      .dialogue-list { max-height: 300px; }
+    }
+  </style>
 </body>
 </html>

@@ -2029,6 +2029,192 @@
 
     render();
   </script>
+  <!-- قسم الفرق والإشراف في نهاية الموقع -->
+  <section id="credits-footer" class="credits-section" dir="rtl">
+    <div class="credits-card">
+      <div class="credits-header">
+        <span class="credits-badge">مادة نصوص يونانية · الفرقة الرابعة · المستوى السابع</span>
+        <h2 class="credits-title">فريق العمل والإشراف الأكاديمي</h2>
+        <p class="credits-supervisor">تحت إشراف: <strong>دكتور نسرين أمير</strong></p>
+      </div>
+
+      <div class="credits-grid">
+        <div class="team-box">
+          <h3>تيم التكنولوجيا والتواصل</h3>
+          <ul>
+            <li>يوسف محمد عبد المعطي أحمد</li>
+            <li>مينا رزق غانم</li>
+            <li>ندى رضا ناجي</li>
+          </ul>
+        </div>
+
+        <div class="team-box">
+          <h3>تيم الإبداع (جودة النص)</h3>
+          <ul>
+            <li>روان عصام محمد سالم</li>
+            <li>ملك أشرف فاروق</li>
+            <li>يمنى عصام</li>
+          </ul>
+        </div>
+
+        <div class="team-box">
+          <h3>تيم اللغة والتحليل</h3>
+          <ul>
+            <li>حبيبة هاني شعبان</li>
+            <li>نانسي نسيم عيد</li>
+            <li>مريم محمود محفوظ</li>
+          </ul>
+        </div>
+
+        <div class="team-box">
+          <h3>تيم التنسيق والتفسير</h3>
+          <ul>
+            <li>ندا عماد علي</li>
+            <li>دينا محمد صبحي</li>
+            <li>يارا محمد سمير</li>
+          </ul>
+        </div>
+
+        <div class="team-box">
+          <h3>تيم النص والترجمة</h3>
+          <ul>
+            <li>يوسف عباس يوسف أحمد</li>
+            <li>بسملة أحمد موسى</li>
+            <li>نوران أيمن محمد عبد القادر</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .credits-section {
+      max-width: 1160px;
+      margin: 2.5rem auto 2rem;
+      padding: 0 1rem;
+    }
+
+    .credits-card {
+      background: linear-gradient(160deg, rgba(212, 168, 79, 0.12), rgba(15, 20, 30, 0.94));
+      border: 1px solid rgba(212, 168, 79, 0.35);
+      border-radius: 18px;
+      padding: 1.75rem;
+      color: #f3f5f8;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .credits-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .credits-badge {
+      display: inline-block;
+      background: rgba(255, 152, 0, 0.16);
+      border: 1px solid rgba(255, 152, 0, 0.45);
+      color: #ffc166;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .credits-title {
+      margin: 0.25rem 0 0.5rem;
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    .credits-supervisor {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #dce3ec;
+    }
+
+    .credits-supervisor strong {
+      color: #ffb74d;
+    }
+
+    .credits-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.15rem;
+    }
+
+    .team-box {
+      flex: 1 1 300px;
+      max-width: 350px;
+      background: rgba(11, 14, 20, 0.72);
+      border: 1px solid rgba(240, 201, 117, 0.22);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .team-box:hover {
+      transform: translateY(-3px);
+      border-color: rgba(240, 201, 117, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .team-box h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.05rem;
+      color: #f0c975;
+      border-bottom: 1px dashed rgba(240, 201, 117, 0.3);
+      padding-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .team-box ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .team-box li {
+      padding: 0.35rem 0;
+      font-size: 0.95rem;
+      color: #e6ebf2;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .team-box li:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 680px) {
+      .credits-section {
+        margin: 1.5rem auto 1.25rem;
+        padding: 0 0.75rem;
+      }
+
+      .credits-card {
+        padding: 1.15rem;
+        border-radius: 14px;
+      }
+
+      .credits-title {
+        font-size: 1.22rem;
+      }
+
+      .credits-badge {
+        font-size: 0.78rem;
+        padding: 0.3rem 0.75rem;
+      }
+
+      .team-box {
+        flex: 1 1 100%;
+        max-width: 100%;
+        padding: 1rem;
+      }
+    }
+  </style>
 <!-- تحسين الريسبونزيف على الهواتف والأجهزة اللوحية -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="mobile-web-app-capable" content="yes" />

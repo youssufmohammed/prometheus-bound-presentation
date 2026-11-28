@@ -2479,39 +2479,74 @@
         font-size: 0.84rem !important;
       }
     }
- <!-- مؤثرات بصرية شغالة ومضمونة على كل عناصر الموقع -->
+ <!-- مؤثرات متوسطة الوضوح وأنيميشن عند الضغط على الشرائح والعناصر -->
   <style>
-    @keyframes siteSoftFloat {
+    @keyframes medFloat {
       0%, 100% {
         transform: translateY(0px);
       }
       50% {
-        transform: translateY(-5px);
+        transform: translateY(-7px);
       }
     }
 
-    @keyframes siteGoldBorderPulse {
-      0%, 100% {
-        box-shadow: 0 0 12px rgba(240, 201, 117, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
+    @keyframes medSlidePop {
+      0% {
+        opacity: 0.55;
+        transform: scale(0.975) translateY(10px);
       }
-      50% {
-        box-shadow: 0 0 24px rgba(255, 204, 102, 0.42), 0 12px 26px rgba(0, 0, 0, 0.36);
+      65% {
+        transform: scale(1.008) translateY(-2px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
       }
     }
 
-    /* حركة خفيفة ومستمرة على شعلة المقدمة */
+    @keyframes medTapPulse {
+      0% {
+        transform: scale(0.96);
+      }
+      55% {
+        transform: scale(1.025);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* حركة متوسطة وواضحة لشعلة الهيرو */
     .hero-card .torch-icon {
-      animation: siteSoftFloat 3.5s ease-in-out infinite !important;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+      animation: medFloat 3s ease-in-out infinite !important;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
     }
 
     .hero-card .torch-icon:hover {
-      transform: scale(1.08) !important;
+      transform: scale(1.1) rotate(-3deg) !important;
       border-color: #ffd882 !important;
-      box-shadow: 0 0 24px rgba(255, 193, 102, 0.45) !important;
+      box-shadow: 0 0 26px rgba(255, 193, 102, 0.55) !important;
     }
 
-    /* مؤثرات الكروت عند تمرير الماوس */
+    /* أنيميشن عند تغيير أو الضغط على الشرائح */
+    .slide,
+    .slide-item,
+    .carousel-item,
+    [class*="slide"] {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s ease,
+                  border-color 0.3s ease !important;
+    }
+
+    .slide.active,
+    .slide.is-active,
+    .slide-item.active,
+    [class*="slide"].active,
+    .slide.slide-enter-anim {
+      animation: medSlidePop 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* ارتفاع وتوهج متوسط للكروت عند المرور أو الضغط */
     .hero-card,
     .info-card,
     .card,
@@ -2519,9 +2554,9 @@
     .content-card,
     .team-box,
     [class*="-card"] {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.28s ease,
-                  box-shadow 0.28s ease !important;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease !important;
     }
 
     .hero-card:hover,
@@ -2530,17 +2565,24 @@
     .quiz-card:hover,
     .content-card:hover,
     .team-box:hover {
-      transform: translateY(-5px) !important;
-      border-color: rgba(255, 213, 126, 0.72) !important;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4), 0 0 18px rgba(240, 201, 117, 0.18) !important;
+      transform: translateY(-7px) !important;
+      border-color: rgba(255, 213, 126, 0.8) !important;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45), 0 0 20px rgba(240, 201, 117, 0.24) !important;
     }
 
-    /* توهج خفيف للعناوين عند الوقوف عليها */
+    /* نبضة واضحة عند الضغط على أي شريحة أو كارت أو زر */
+    .med-tap-active {
+      animation: medTapPulse 0.32s ease !important;
+      border-color: #ffd882 !important;
+      box-shadow: 0 0 22px rgba(255, 213, 126, 0.35) !important;
+    }
+
+    /* توهج متوسط للعناوين عند الوقوف عليها */
     h1,
     h2,
     h3,
     .hero-h1 {
-      transition: text-shadow 0.28s ease, color 0.28s ease !important;
+      transition: transform 0.22s ease, text-shadow 0.25s ease, color 0.25s ease !important;
     }
 
     h1:hover,
@@ -2548,16 +2590,17 @@
     h3:hover,
     .hero-h1:hover {
       color: #ffd882 !important;
-      text-shadow: 0 0 16px rgba(255, 213, 126, 0.35) !important;
+      transform: translateY(-2px) !important;
+      text-shadow: 0 0 20px rgba(255, 213, 126, 0.42) !important;
     }
 
-    /* حركة الأزرار والتبويبات */
+    /* حركة متوسطة للأزرار والتبويبات */
     button,
     .btn,
     [role="button"],
     .nav-btn,
     .tab-btn {
-      transition: transform 0.2s ease, box-shadow 0.22s ease, filter 0.2s ease, border-color 0.2s ease !important;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease, border-color 0.2s ease !important;
     }
 
     button:hover,
@@ -2565,9 +2608,9 @@
     [role="button"]:hover,
     .nav-btn:hover,
     .tab-btn:hover {
-      transform: translateY(-2px) !important;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32) !important;
-      filter: brightness(1.06) !important;
+      transform: translateY(-3px) scale(1.02) !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36), 0 0 12px rgba(255, 213, 126, 0.22) !important;
+      filter: brightness(1.08) !important;
     }
 
     button:active,
@@ -2575,28 +2618,61 @@
     [role="button"]:active,
     .nav-btn:active,
     .tab-btn:active {
-      transform: translateY(0) scale(0.97) !important;
-    }
-
-    /* نبض خفيف للكارت الرئيسي لاسم المشروع */
-    .project-brand-title {
-      animation: siteGoldBorderPulse 3s ease-in-out infinite !important;
+      transform: translateY(0) scale(0.95) !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-card .torch-icon,
-      .project-brand-title,
-      button,
-      .btn,
-      [role="button"],
-      .hero-card,
-      .info-card,
-      .card,
-      .team-box {
+      *,
+      *::before,
+      *::after {
         animation: none !important;
         transition: none !important;
       }
     }
   </style>
+
+  <script>
+    (function () {
+      // أنيميشن عند الضغط على الشرائح والكروت والأزرار
+      document.addEventListener('click', function (e) {
+        const target = e.target.closest(
+          '.slide, .slide-item, .carousel-item, [class*="slide"], .hero-card, .info-card, .card, .team-box, button, .btn, .nav-btn, .tab-btn'
+        );
+        if (!target) return;
+
+        target.classList.remove('med-tap-active');
+        void target.offsetWidth;
+        target.classList.add('med-tap-active');
+
+        setTimeout(function () {
+          target.classList.remove('med-tap-active');
+        }, 340);
+      });
+
+      // مراقبة ظهور الشرائح النشطة لإضافة أنيميشن الدخول لها
+      const observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+            const el = mutation.target;
+            if (
+              el.matches &&
+              el.matches('.slide, .slide-item, .carousel-item, [class*="slide"]') &&
+              (el.classList.contains('active') || el.classList.contains('is-active'))
+            ) {
+              el.classList.remove('slide-enter-anim');
+              void el.offsetWidth;
+              el.classList.add('slide-enter-anim');
+            }
+          }
+        });
+      });
+
+      observer.observe(document.body, {
+        attributes: true,
+        subtree: true,
+        attributeFilter: ['class']
+      });
+    })();
+  </script>
 </body>
 </html>

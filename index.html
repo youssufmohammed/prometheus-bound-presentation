@@ -2480,5 +2480,160 @@
       }
     }
   </style>
+  <!-- مؤثرات بصرية موحدة لباقي عناصر الموقع -->
+  <style>
+    @keyframes siteSoftFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .hero-card .torch-icon {
+      animation: siteSoftFloat 4s ease-in-out infinite;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .hero-card .torch-icon:hover {
+      transform: scale(1.06);
+      border-color: #ffd882;
+      box-shadow: 0 0 22px rgba(255, 193, 102, 0.38);
+    }
+
+    .hero-card,
+    .info-card,
+    .card,
+    .quiz-card,
+    .content-card,
+    [class*="-card"] {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+
+    .hero-card:hover,
+    .info-card:hover,
+    .card:hover,
+    .quiz-card:hover,
+    .content-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(240, 201, 117, 0.48);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+    }
+
+    h1,
+    .hero-h1,
+    section h2 {
+      transition: text-shadow 0.3s ease, color 0.3s ease;
+    }
+
+    h1:hover,
+    .hero-h1:hover,
+    section h2:hover {
+      text-shadow: 0 0 18px rgba(255, 213, 126, 0.25);
+    }
+
+    button,
+    .btn,
+    [role="button"],
+    .nav-btn,
+    .tab-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.22s ease, filter 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:hover,
+    .btn:hover,
+    [role="button"]:hover,
+    .nav-btn:hover,
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    button:active,
+    .btn:active,
+    [role="button"]:active,
+    .nav-btn:active,
+    .tab-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .site-reveal-ready {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-card .torch-icon,
+      .site-reveal-ready,
+      .site-reveal-visible,
+      button,
+      .btn,
+      [role="button"],
+      .hero-card,
+      .info-card,
+      .card {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      const targets = Array.from(
+        document.querySelectorAll(
+          'section, .hero-card, .info-card, .card, .team-box'
+        )
+      ).filter((el) => !el.closest('#credits-footer'));
+
+      if (!targets.length) return;
+
+      targets.forEach((el) => el.classList.add('site-reveal-ready'));
+
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('site-reveal-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('site-reveal-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+      );
+
+      targets.forEach((el) => observer.observe(el));
+
+      const revealVisibleNow = () => {
+        targets.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight + 40 && rect.bottom > -40) {
+            el.classList.add('site-reveal-visible');
+          }
+        });
+      };
+
+      window.addEventListener('load', revealVisibleNow);
+      document.addEventListener('click', () => setTimeout(revealVisibleNow, 120));
+    })();
+  </script>
 </body>
 </html>

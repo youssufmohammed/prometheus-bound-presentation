@@ -1,68 +1,88 @@
-/* لمسات ذهبية أكاديمية هادئة، Morph سلس، وضبط ريسبونزيف الموبايل */
+/* طابع أكاديمي مريح للعين بدون توهج مزعج أو حركات مجهدة */
 :root {
-  --gold-accent: #c8a45d;
-  --gold-border: rgba(200, 164, 93, 0.26);
-  --gold-border-strong: rgba(200, 164, 93, 0.52);
-  --surface-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  --eye-bg: #14181f;
+  --eye-surface: #1b2029;
+  --eye-surface-soft: #222834;
+  --eye-text: #dfd9ce;
+  --eye-muted: #a8a296;
+  --eye-accent: #b89758;
+  --eye-border: rgba(184, 151, 88, 0.22);
+  --eye-border-hover: rgba(184, 151, 88, 0.42);
+  --eye-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
 }
 
 html[data-mode="light"] {
-  --gold-accent: #9c762b;
-  --gold-border: rgba(156, 118, 43, 0.3);
-  --gold-border-strong: rgba(156, 118, 43, 0.56);
-  --surface-shadow: 0 8px 20px rgba(27, 30, 36, 0.08);
+  --eye-bg: #ece6d8;
+  --eye-surface: #f7f3ea;
+  --eye-surface-soft: #e3dccb;
+  --eye-text: #23272e;
+  --eye-muted: #595f69;
+  --eye-accent: #8c6a2b;
+  --eye-border: rgba(140, 106, 43, 0.24);
+  --eye-border-hover: rgba(140, 106, 43, 0.45);
+  --eye-shadow: 0 4px 12px rgba(35, 39, 46, 0.06);
 }
 
-@keyframes goldMorphReveal {
-  0% {
+body {
+  background-color: var(--eye-bg);
+  color: var(--eye-text);
+  line-height: 1.75;
+}
+
+/* إزالة أي طبقات إضاءة عائمة أو توهج نصي مجهد للعين */
+body::before,
+body::after,
+*::before,
+*::after {
+  text-shadow: none;
+}
+
+@keyframes gentleMorphEnter {
+  from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.985);
+    transform: translate3d(0, 8px, 0);
   }
-  100% {
+  to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes goldMorphTap {
+@keyframes gentleTap {
   0% {
     transform: scale(1);
   }
   50% {
-    transform: scale(0.978);
+    transform: scale(0.985);
   }
   100% {
     transform: scale(1);
   }
 }
 
-/* العناصر القابلة للكشف بـ gold-reveal.js */
 .gold-reveal-ready {
   opacity: 0;
-  transform: translate3d(0, 12px, 0) scale(0.985);
-  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 0.28s ease-out, transform 0.28s ease-out;
 }
 
 .gold-revealed {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
-/* انتقال Morph هادئ للشرائح والأقسام النشطة */
 .slide.active,
 .slide.is-active,
 .slide-item.active,
 [class*="slide"].active,
 .gold-slide-morph {
-  animation: goldMorphReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gentleMorphEnter 0.26s ease-out both;
 }
 
 .gold-press-feedback {
-  animation: goldMorphTap 0.18s ease-out;
+  animation: gentleTap 0.16s ease-out;
 }
 
-/* حدود وظلال هادئة بدون AI slop */
 .hero-card,
 .info-card,
 .card,
@@ -71,9 +91,11 @@ html[data-mode="light"] {
 .team-box,
 .credits-card,
 [class*="-card"] {
-  border-color: var(--gold-border);
-  box-shadow: var(--surface-shadow);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  background-color: var(--eye-surface);
+  color: var(--eye-text);
+  border-color: var(--eye-border);
+  box-shadow: var(--eye-shadow);
+  transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
 .hero-card:hover,
@@ -84,10 +106,9 @@ html[data-mode="light"] {
 .team-box:hover,
 [class*="-card"]:hover {
   transform: translate3d(0, -2px, 0);
-  border-color: var(--gold-border-strong);
+  border-color: var(--eye-border-hover);
 }
 
-/* الحفاظ على اتجاه عنوان المشروع اليوناني وصف الشعارات على الموبايل */
 .project-brand-title {
   unicode-bidi: isolate;
   direction: ltr;
@@ -100,7 +121,7 @@ img {
 
 @media (max-width: 768px) {
   .credits-section {
-    margin: 1.25rem auto 1rem !important;
+    margin: 1.2rem auto 1rem !important;
     padding: 0 0.6rem !important;
   }
 

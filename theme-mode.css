@@ -1,0 +1,92 @@
+:root {
+  --mode-bg: #0e1116;
+  --mode-surface: #161b24;
+  --mode-surface-2: #1d2430;
+  --mode-text: #eae6df;
+  --mode-border: rgba(200, 164, 93, 0.28);
+}
+
+html[data-mode="light"] {
+  --mode-bg: #f4efe4;
+  --mode-surface: #fcfaf5;
+  --mode-surface-2: #efe8d8;
+  --mode-text: #1b1e24;
+  --mode-border: rgba(156, 118, 43, 0.32);
+}
+
+html[data-mode="light"] body {
+  background-color: var(--mode-bg);
+  background-image: none;
+  color: var(--mode-text);
+}
+
+html[data-mode="light"] .hero-card,
+html[data-mode="light"] .info-card,
+html[data-mode="light"] .card,
+html[data-mode="light"] .quiz-card,
+html[data-mode="light"] .content-card,
+html[data-mode="light"] .team-box,
+html[data-mode="light"] .credits-card,
+html[data-mode="light"] [class*="-card"] {
+  background-color: var(--mode-surface);
+  color: var(--mode-text);
+  border-color: var(--mode-border);
+  box-shadow: 0 8px 20px rgba(27, 30, 36, 0.08);
+}
+
+html[data-mode="light"] .emblem-box {
+  background-color: #ffffff;
+  border-color: var(--mode-border);
+}
+
+html[data-mode="light"] h1,
+html[data-mode="light"] h2,
+html[data-mode="light"] h3,
+html[data-mode="light"] h4,
+html[data-mode="light"] .credits-title,
+html[data-mode="light"] .project-brand-title {
+  color: var(--mode-text);
+}
+
+.mode-switch-btn {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--mode-border);
+  background-color: var(--mode-surface);
+  color: var(--mode-text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.mode-switch-btn:hover {
+  background-color: var(--mode-surface-2);
+  transform: translateY(-1px);
+}
+
+.mode-switch-btn:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+  .mode-switch-btn {
+    top: 10px;
+    left: 10px;
+    padding: 0.38rem 0.68rem;
+    font-size: 0.78rem;
+  }
+
+  .mode-switch-text {
+    display: none;
+  }
+}

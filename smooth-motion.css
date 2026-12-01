@@ -1,0 +1,127 @@
+/* ملف حركات سلسة وناعمة للموقع بالكامل */
+:root {
+  --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --smooth-tap-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --smooth-fast: 180ms;
+  --smooth-medium: 320ms;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes softFloatIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes softPulsePress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.982);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* نعومة الشرائح والأقسام النشطة */
+.slide.active,
+.slide.is-active,
+.slide-item.active,
+[class*="slide"].active,
+section,
+article {
+  transition: opacity var(--smooth-medium) var(--smooth-ease),
+              transform var(--smooth-medium) var(--smooth-ease);
+}
+
+/* نعومة الكروت والصناديق */
+.hero-card,
+.info-card,
+.card,
+.quiz-card,
+.content-card,
+.team-box,
+.credits-card,
+[class*="-card"] {
+  transition: transform var(--smooth-fast) var(--smooth-ease),
+              border-color var(--smooth-fast) var(--smooth-ease),
+              background-color var(--smooth-medium) var(--smooth-ease),
+              box-shadow var(--smooth-fast) var(--smooth-ease);
+}
+
+.hero-card:hover,
+.info-card:hover,
+.card:hover,
+.quiz-card:hover,
+.content-card:hover,
+.team-box:hover,
+[class*="-card"]:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+/* نعومة الأزرار والروابط */
+button,
+a,
+.btn,
+.nav-btn,
+.tab-btn,
+.mode-switch-btn {
+  transition: transform var(--smooth-fast) var(--smooth-tap-ease),
+              background-color var(--smooth-fast) var(--smooth-ease),
+              border-color var(--smooth-fast) var(--smooth-ease),
+              color var(--smooth-fast) var(--smooth-ease),
+              opacity var(--smooth-fast) var(--smooth-ease);
+}
+
+button:hover,
+a:hover,
+.btn:hover,
+.nav-btn:hover,
+.tab-btn:hover,
+.mode-switch-btn:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+button:active,
+a:active,
+.btn:active,
+.nav-btn:active,
+.tab-btn:active,
+.mode-switch-btn:active {
+  animation: softPulsePress var(--smooth-fast) var(--smooth-tap-ease);
+}
+
+/* نعومة الصور والشعارات */
+img {
+  transition: transform var(--smooth-medium) var(--smooth-ease),
+              opacity var(--smooth-medium) var(--smooth-ease);
+}
+
+.emblem-box:hover img {
+  transform: scale(1.04);
+}
+
+/* مراعاة المستخدمين الذين يفضلون تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

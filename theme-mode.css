@@ -1,17 +1,17 @@
 :root {
-  --mode-bg: #0e1116;
-  --mode-surface: #161b24;
-  --mode-surface-2: #1d2430;
-  --mode-text: #eae6df;
-  --mode-border: rgba(200, 164, 93, 0.28);
+  --mode-bg: #14181f;
+  --mode-surface: #1b2029;
+  --mode-surface-2: #232935;
+  --mode-text: #dfd9ce;
+  --mode-border: rgba(184, 151, 88, 0.24);
 }
 
 html[data-mode="light"] {
-  --mode-bg: #f4efe4;
-  --mode-surface: #fcfaf5;
-  --mode-surface-2: #efe8d8;
-  --mode-text: #1b1e24;
-  --mode-border: rgba(156, 118, 43, 0.32);
+  --mode-bg: #ece6d8;
+  --mode-surface: #f7f3ea;
+  --mode-surface-2: #e3dccb;
+  --mode-text: #23272e;
+  --mode-border: rgba(140, 106, 43, 0.28);
 }
 
 html[data-mode="light"] body {
@@ -31,11 +31,11 @@ html[data-mode="light"] [class*="-card"] {
   background-color: var(--mode-surface);
   color: var(--mode-text);
   border-color: var(--mode-border);
-  box-shadow: 0 8px 20px rgba(27, 30, 36, 0.08);
+  box-shadow: 0 4px 12px rgba(35, 39, 46, 0.06);
 }
 
 html[data-mode="light"] .emblem-box {
-  background-color: #ffffff;
+  background-color: #f7f3ea;
   border-color: var(--mode-border);
 }
 
@@ -56,17 +56,17 @@ html[data-mode="light"] .project-brand-title {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.45rem 0.85rem;
+  padding: 0.42rem 0.8rem;
   border-radius: 999px;
   border: 1px solid var(--mode-border);
   background-color: var(--mode-surface);
   color: var(--mode-text);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-  transition: transform 0.15s ease, background-color 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  transition: transform 0.15s ease, background-color 0.18s ease;
 }
 
 .mode-switch-btn:hover {
@@ -75,14 +75,14 @@ html[data-mode="light"] .project-brand-title {
 }
 
 .mode-switch-btn:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 @media (max-width: 768px) {
   .mode-switch-btn {
     top: 10px;
     left: 10px;
-    padding: 0.38rem 0.68rem;
+    padding: 0.36rem 0.65rem;
     font-size: 0.78rem;
   }
 

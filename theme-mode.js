@@ -2,6 +2,11 @@
   const KEY = "aletheia_display_mode";
   const root = document.documentElement;
 
+  // حذف أي زر قديم متكرر
+  document.querySelectorAll(".mode-switch-btn, #themeToggleBtn").forEach(function (old) {
+    old.remove();
+  });
+
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "mode-switch-btn";
@@ -9,14 +14,16 @@
   btn.innerHTML =
     '<span class="mode-switch-icon">☀️</span><span class="mode-switch-text">الوضع النهاري</span>';
 
-  // البحث عن زر طباعة PDF داخل الهيدر ووضع زر الثيم بجانبه مباشرة
-  const headerButtons = Array.from(document.querySelectorAll("header button, nav button, button"));
-  const pdfBtn = headerButtons.find(function (el) {
-    return el.textContent && (el.textContent.includes("PDF") || el.textContent.includes("طباعة"));
+  // البحث عن عنصر "طباعة / PDF" أياً كان وسمه (button أو a أو div)
+  const candidates = Array.from(
+    document.querySelectorAll("header button, header a, nav button, nav a, button, a, [role='button']")
+  );
+  const pdfBtn = candidates.find(function (el) {
+    const txt = (el.textContent || "").trim();
+    return (txt.includes("PDF") || txt.includes("طباعة")) && txt.length < 30;
   });
 
   if (pdfBtn && pdfBtn.parentElement) {
-    // عمل غلاف مرن يجمع زر PDF وزر الثيم جنباً إلى جنب بانتظام
     const groupWrapper = document.createElement("div");
     groupWrapper.className = "header-actions-group";
     pdfBtn.parentElement.insertBefore(groupWrapper, pdfBtn);

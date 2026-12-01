@@ -1,4 +1,7 @@
 (function () {
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const revealSelector = [
     ".hero-card",
     ".info-card",
@@ -11,6 +14,13 @@
   ].join(", ");
 
   const elements = Array.from(document.querySelectorAll(revealSelector));
+
+  if (prefersReducedMotion) {
+    elements.forEach(function (el) {
+      el.classList.add("gold-revealed");
+    });
+    return;
+  }
 
   if ("IntersectionObserver" in window && elements.length > 0) {
     elements.forEach(function (el) {
@@ -27,8 +37,8 @@
         });
       },
       {
-        threshold: 0.08,
-        rootMargin: "0px 0px -20px 0px"
+        threshold: 0.06,
+        rootMargin: "0px 0px -16px 0px"
       }
     );
 
@@ -36,15 +46,13 @@
       io.observe(el);
     });
 
-    // ضمان عدم بقاء أي عنصر مخفي لو السكرول سريع
     setTimeout(function () {
       elements.forEach(function (el) {
         el.classList.add("gold-revealed");
       });
-    }, 1400);
+    }, 1200);
   }
 
-  // لمسة ضغط خفيفة وسريعة بدون إعادة حساب layout مرهقة
   let activeTapEl = null;
   let tapTimeout = null;
 
@@ -67,7 +75,7 @@
       tapTimeout = setTimeout(function () {
         target.classList.remove("gold-press-feedback");
         if (activeTapEl === target) activeTapEl = null;
-      }, 200);
+      }, 170);
     },
     { passive: true }
   );

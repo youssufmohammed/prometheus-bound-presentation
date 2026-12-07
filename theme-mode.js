@@ -93,3 +93,6 @@ function syncInlineContrasts(isLight) {
       }
     });
   }
+const targets = document.querySelectorAll(
+      ".slide, .slide.active, [class*='card'], [class*='box'], section, article"
+    );

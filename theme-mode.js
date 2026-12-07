@@ -66,3 +66,30 @@
     setMode(currentlyLight ? "dark" : "light");
   });
 })();
+function syncInlineContrasts(isLight) {
+    const targets = document.querySelectorAll(
+      ".slide, .slide.active, [class*='card'], [class*='box'], section, article, p, span, div"
+    );
+
+    targets.forEach(function (el) {
+      if (el.closest && el.closest(".mode-switch-btn")) return;
+
+      if (isLight) {
+        const bg = window.getComputedStyle(el).backgroundColor;
+        // لو الخلفية غامقة جداً أو سوداء، نخليها ورقة دافئة مريحة
+        if (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent") {
+          const rgb = bg.match(/\d+/g);
+          if (rgb && rgb.length >= 3) {
+            const brightness = (Number(rgb[0]) + Number(rgb[1]) + Number(rgb[2])) / 3;
+            if (brightness < 95) {
+              el.dataset.prevBg = el.style.backgroundColor || "";
+              el.style.backgroundColor = "#f7f3ea";
+            }
+          }
+        }
+      } else if (el.dataset.prevBg !== undefined) {
+        el.style.backgroundColor = el.dataset.prevBg;
+        delete el.dataset.prevBg;
+      }
+    });
+  }

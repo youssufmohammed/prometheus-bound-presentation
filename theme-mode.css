@@ -113,3 +113,56 @@ html[data-mode="light"] .project-brand-title {
     display: none !important;
   }
 }
+/* ضمان وضوح الخلفيات والنصوص في الوضع النهاري بدون زغللة */
+html[data-mode="light"],
+html[data-mode="light"] body {
+  background-color: #ece6d8 !important;
+  background-image: none !important;
+  color: #23272e !important;
+}
+
+/* أي حاوية أو كرت أو شريحة أو قسم جوه الصفحة */
+html[data-mode="light"] section,
+html[data-mode="light"] article,
+html[data-mode="light"] aside,
+html[data-mode="light"] main,
+html[data-mode="light"] .slide,
+html[data-mode="light"] [class*="card"],
+html[data-mode="light"] [class*="box"],
+html[data-mode="light"] [class*="panel"],
+html[data-mode="light"] [class*="container"],
+html[data-mode="light"] [class*="wrapper"] {
+  background-color: #f7f3ea !important;
+  color: #23272e !important;
+}
+
+/* الحفاظ على خلفية الصفحة الرئيسية دافئة مش بيضاء بالكامل لراحة العين */
+html[data-mode="light"] body > div:not([class*="card"]):not([class*="box"]),
+html[data-mode="light"] main {
+  background-color: transparent !important;
+}
+
+/* وضوح العناوين والفقرات والقوائم والجداول */
+html[data-mode="light"] h1,
+html[data-mode="light"] h2,
+html[data-mode="light"] h3,
+html[data-mode="light"] h4,
+html[data-mode="light"] p,
+html[data-mode="light"] li,
+html[data-mode="light"] span,
+html[data-mode="light"] label,
+html[data-mode="light"] td,
+html[data-mode="light"] th,
+html[data-mode="light"] blockquote {
+  color: #23272e !important;
+}
+
+/* الأزرار والتابات في الوضع النهاري */
+html[data-mode="light"] button:not(.mode-switch-btn),
+html[data-mode="light"] .btn,
+html[data-mode="light"] .tab-btn,
+html[data-mode="light"] .nav-btn {
+  background-color: #e4dccb !important;
+  color: #1f2329 !important;
+  border-color: rgba(140, 106, 43, 0.35) !important;
+}

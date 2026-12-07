@@ -166,3 +166,31 @@ html[data-mode="light"] .nav-btn {
   color: #1f2329 !important;
   border-color: rgba(140, 106, 43, 0.35) !important;
 }
+/* تفتيح العناصر اللي اغمقت وضبط تباين الهيدر والشرائح في الوضع النهاري */
+html[data-mode="light"] header,
+html[data-mode="light"] nav,
+html[data-mode="light"] .topbar,
+html[data-mode="light"] .navbar {
+  background-color: #f4efe4 !important;
+  color: #23272e !important;
+  border-bottom: 1px solid rgba(140, 106, 43, 0.25) !important;
+}
+
+/* منع تغميق الفقرات أو النصوص الفرعية أو الشارات */
+html[data-mode="light"] p,
+html[data-mode="light"] span,
+html[data-mode="light"] small,
+html[data-mode="light"] label {
+  background-color: transparent !important;
+  color: #23272e !important;
+}
+
+/* تفتيح الشارات والأزرار الفرعية بدل ما تبقى غامقة */
+html[data-mode="light"] .badge,
+html[data-mode="light"] .tag,
+html[data-mode="light"] .pill,
+html[data-mode="light"] .intro-tag {
+  background-color: #efe8d8 !important;
+  color: #5c4318 !important;
+  border-color: rgba(140, 106, 43, 0.35) !important;
+}
